@@ -24,6 +24,7 @@ export type Database = {
           status: string
           task_id: number
         }
+        ComputedFields: never
         Insert: {
           applicant_id: string
           created_at?: string
@@ -72,6 +73,7 @@ export type Database = {
           name: string
           short_name: string
         }
+        ComputedFields: never
         Insert: {
           domain: string
           name: string
@@ -92,6 +94,7 @@ export type Database = {
           message_text: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -133,6 +136,7 @@ export type Database = {
           status: string
           to_user: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: number
@@ -189,6 +193,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           availability?: string | null
           college_domain?: string
@@ -260,6 +265,7 @@ export type Database = {
           updated_at: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           campus_domain?: string | null
           category?: string
@@ -332,6 +338,7 @@ export type Database = {
           message_text: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           chat_id: number
           created_at?: string
@@ -375,6 +382,7 @@ export type Database = {
           reviewed_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           context?: string
@@ -427,6 +435,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campus: string
           created_at?: string
@@ -482,6 +491,7 @@ export type Database = {
           suspended_until: string | null
           theme_pref: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           college_domain: string
@@ -520,6 +530,7 @@ export type Database = {
           stars: number
           task_id: number
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -585,6 +596,7 @@ export type Database = {
           subcategory: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           category: Database["public"]["Enums"]["task_category"]
@@ -653,6 +665,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -678,7 +691,7 @@ export type Database = {
         Args: { p_pin: number; p_task_id: number }
         Returns: boolean
       }
-      current_domain: { Args: never; Returns: string }
+      current_domain: { Args: Record<PropertyKey, never>; Returns: string }
       ensure_profile: {
         Args: { p_full_name: string }
         Returns: {
@@ -701,7 +714,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      expire_verification: { Args: never; Returns: undefined }
+      expire_verification: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_handshake_pin: { Args: { p_task_id: number }; Returns: number }
       has_role: {
         Args: {
@@ -710,7 +726,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_active_user: { Args: never; Returns: boolean }
+      is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_chat_member: { Args: { p_chat_id: number }; Returns: boolean }
       is_college_domain: { Args: { p_domain: string }; Returns: boolean }
       is_connection_member: {
