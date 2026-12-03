@@ -78,6 +78,13 @@
       "when": 1793708253987,
       "tag": "0010_approve_svkm_mumbai_domain",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796302645904,
+      "tag": "0011_scope_storage_reads",
+      "breakpoints": true
     }
   ]
 }
