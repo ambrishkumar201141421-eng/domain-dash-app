@@ -85,6 +85,13 @@
       "when": 1796302645904,
       "tag": "0011_scope_storage_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797431460116,
+      "tag": "0012_bind_event_art_read_to_owner",
+      "breakpoints": true
     }
   ]
 }
