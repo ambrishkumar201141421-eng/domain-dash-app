@@ -1,5 +1,12 @@
 # Roadmap
 
+## Selected security fixes
+- [x] Active-account protection on task chat and event conversation reads
+- [x] Active-account protection on handover-code retrieval and task completion
+- [x] Student profile edits cannot change ratings or rating counts
+- [x] Validate post details and hide internal save errors
+- [x] Regression tests and temporary inactive-account access checks
+
 ## Homepage sections update
 - [x] Backend: Student Hustles category, post details, request/accept/withdraw rules, chat lock until accepted, request notifications
 - [x] Garba Night ended: archived, new joins/requests blocked, existing matches & chats reachable from Chats

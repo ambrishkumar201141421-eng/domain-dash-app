@@ -1,30 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { scanText } from "@/lib/moderation";
-import {
-  CATEGORIES,
-  SUBCATEGORIES,
-  rewardRequired,
-  type Category,
-  type Compensation,
-  type GroupPref,
-  type ListingType,
-} from "@/lib/campus";
-
-type CreateTaskInput = {
-  title: string;
-  description: string | null;
-  category: Category;
-  reward: string;
-  expiresAt: string | null;
-  subcategory?: string | null;
-  listingType?: ListingType | null;
-  compensation?: Compensation | null;
-  groupPref?: GroupPref | null;
-  groupSize?: number | null;
-  plannedFor?: string | null;
-  locationNote?: string | null;
-};
+import { validateTaskInput, taskSaveErrorMessage } from "@/lib/task-input";
 
 
 export class ModerationError extends Error {
@@ -46,19 +23,7 @@ export class ModerationError extends Error {
  */
 export const createTaskChecked = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: CreateTaskInput) => {
-    if (!CATEGORIES.includes(input.category)) throw new Error("Pick a section");
-    if (!input.title?.trim()) throw new Error("A title is required");
-    if (input.category === "Gigs" && !input.compensation) throw new Error("Choose paid, unpaid or skill exchange");
-    if (rewardRequired(input.category, input.compensation) && !input.reward?.trim())
-      throw new Error("Add the reward or what you offer in return");
-    if (input.subcategory && !SUBCATEGORIES[input.category].includes(input.subcategory))
-      throw new Error("Pick a type from the list");
-    if (input.groupSize != null && (input.groupSize < 2 || input.groupSize > 50))
-      throw new Error("Group size must be between 2 and 50");
-    if ((input.locationNote ?? "").length > 80) throw new Error("Keep the meeting spot short");
-    return input;
-  })
+  .inputValidator(validateTaskInput)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
 
@@ -70,7 +35,7 @@ export const createTaskChecked = createServerFn({ method: "POST" })
       .select("status, suspended_until")
       .eq("id", userId)
       .single();
-    if (profileError) throw new Error(profileError.message);
+    if (profileError) throw new Error("We couldn't check your account. Please try again.");
 
     if (profile.status !== "active") {
       return {
@@ -88,7 +53,7 @@ export const createTaskChecked = createServerFn({ method: "POST" })
         p_terms: terms,
         p_context: "task",
       });
-      if (error) throw new Error(error.message);
+      if (error) throw new Error("We couldn't check your post. Please try again.");
       const row = updated as unknown as { status: string; suspended_until: string | null } | null;
       return {
         ok: false as const,
@@ -122,7 +87,7 @@ export const createTaskChecked = createServerFn({ method: "POST" })
       })
       .select("id")
       .single();
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(taskSaveErrorMessage(error));
 
     return { ok: true as const, id: task.id };
   });

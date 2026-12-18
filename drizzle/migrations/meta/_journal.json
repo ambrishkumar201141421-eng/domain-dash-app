@@ -106,6 +106,13 @@
       "when": 1797579018856,
       "tag": "0014_enforce_active_access_and_task_transitions",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1797583640317,
+      "tag": "0015_secure_restricted_chat_and_profile_access",
+      "breakpoints": true
     }
   ]
 }
