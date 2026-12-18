@@ -27,7 +27,9 @@ export function UserAvatar({
       )}
       aria-hidden="true"
     >
-      {(!showImg || loaded !== src) && !isLoading && <span className="text-[0.9em]">{initial}</span>}
+      {(!showImg || loaded !== src) && !isLoading && (
+        <span className="text-[0.9em]">{initial}</span>
+      )}
       {isLoading && <span className="absolute inset-0 animate-pulse bg-muted" />}
       {showImg && (
         <img
@@ -37,7 +39,10 @@ export function UserAvatar({
           decoding="async"
           onLoad={() => setLoaded(src)}
           onError={() => setFailed(src)}
-          className={cn("absolute inset-0 size-full object-cover transition-opacity", loaded === src ? "opacity-100" : "opacity-0")}
+          className={cn(
+            "absolute inset-0 size-full object-cover transition-opacity",
+            loaded === src ? "opacity-100" : "opacity-0",
+          )}
         />
       )}
     </span>

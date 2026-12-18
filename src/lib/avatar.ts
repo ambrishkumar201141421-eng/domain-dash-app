@@ -7,8 +7,10 @@ export const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 /** Returns an error message, or null when the file is acceptable. */
 export function validateAvatarFile(file: { type: string; size: number }): string | null {
-  if (!(AVATAR_TYPES as readonly string[]).includes(file.type)) return "Please choose a JPG, PNG or WebP image.";
-  if (file.size > AVATAR_MAX_BYTES) return "That image is larger than 5 MB. Please pick a smaller one.";
+  if (!(AVATAR_TYPES as readonly string[]).includes(file.type))
+    return "Please choose a JPG, PNG or WebP image.";
+  if (file.size > AVATAR_MAX_BYTES)
+    return "That image is larger than 5 MB. Please pick a smaller one.";
   return null;
 }
 

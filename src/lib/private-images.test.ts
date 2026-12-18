@@ -23,7 +23,9 @@ describe("private images require authenticated storage downloads", () => {
 
   it("does not return cached avatar access when storage denies a download", async () => {
     storage.download.mockResolvedValue({ data: null, error: { message: "denied" } });
-    await expect(loadAvatar("avatars/student/photo.webp")).rejects.toThrow("Profile photo is unavailable.");
+    await expect(loadAvatar("avatars/student/photo.webp")).rejects.toThrow(
+      "Profile photo is unavailable.",
+    );
   });
 
   it("loads private event artwork as bytes rather than signed links", async () => {
@@ -36,7 +38,9 @@ describe("private images require authenticated storage downloads", () => {
 
   it("rejects revoked access to private event artwork", async () => {
     storage.download.mockResolvedValue({ data: null, error: { message: "denied" } });
-    await expect(resolveEventImage("event-art/admin/art.png")).rejects.toThrow("Event artwork is unavailable.");
+    await expect(resolveEventImage("event-art/admin/art.png")).rejects.toThrow(
+      "Event artwork is unavailable.",
+    );
   });
 
   it("keeps bundled event artwork working without storage access", async () => {
