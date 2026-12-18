@@ -1,5 +1,11 @@
 # Roadmap
 
+## Auth flow repairs
+- [x] Reject the known mistyped college email domain without changing accounts
+- [x] Align sign-up and reset password rules; show safe inline errors
+- [x] Remove reset-link timing race and recover from failed password updates
+- [x] Run regression tests and browser auth-flow checks
+
 ## Selected security fixes
 - [x] Restrict classmates' profile and event registration reads to active campus accounts; preserve own-record access
 - [x] Verify live directory access predicates for active, restricted, cross-campus and anonymous callers

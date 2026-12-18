@@ -120,6 +120,13 @@
       "when": 1797584318385,
       "tag": "0016_restrict_campus_directory_reads_to_active_users",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797585626046,
+      "tag": "0017_reject_mistyped_college_mail_domain",
+      "breakpoints": true
     }
   ]
 }

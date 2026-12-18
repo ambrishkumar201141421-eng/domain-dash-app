@@ -156,6 +156,7 @@ export const EXTRA_COLLEGE_DOMAINS = ["svkmmumbai.onmicrosoft.com"];
 
 export function isCollegeEmail(email: string) {
   const clean = email.trim().toLowerCase();
+  if (domainOf(clean) === "gmail.ac.in") return false;
   if (COLLEGE_EMAIL.test(clean)) return true;
   const at = clean.indexOf("@");
   if (at < 1 || clean.indexOf("@", at + 1) !== -1 || /\s/.test(clean)) return false;

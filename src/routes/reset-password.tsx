@@ -1,11 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2, ShieldX, Check, X } from "lucide-react";
-import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
+import {
+  authErrorMessage,
+  checkRecoverySession,
+  hasRecoveryLink,
+  PASSWORD_RULES as RULES,
+} from "@/lib/auth-flow";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
@@ -22,14 +27,6 @@ export const Route = createFileRoute("/reset-password")({
   component: ResetPasswordPage,
 });
 
-const RULES = [
-  { label: "At least 8 characters", test: (p: string) => p.length >= 8 },
-  { label: "One uppercase letter", test: (p: string) => /[A-Z]/.test(p) },
-  { label: "One lowercase letter", test: (p: string) => /[a-z]/.test(p) },
-  { label: "One number", test: (p: string) => /\d/.test(p) },
-  { label: "One special character", test: (p: string) => /[^A-Za-z0-9]/.test(p) },
-];
-
 type Phase = "checking" | "ready" | "invalid" | "done";
 
 function ResetPasswordPage() {
@@ -37,6 +34,7 @@ function ResetPasswordPage() {
   const [pw, setPw] = useState("");
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
 
   useEffect(() => {
     const hash = new URLSearchParams(window.location.hash.slice(1));
@@ -45,17 +43,21 @@ function ResetPasswordPage() {
       setPhase("invalid");
       return;
     }
-    const isRecovery = hash.get("type") === "recovery" || query.has("code");
+    let cancelled = false;
+    const isRecovery = hasRecoveryLink(window.location.hash, window.location.search);
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" && session) setPhase("ready");
+      if (!cancelled && event === "PASSWORD_RECOVERY" && session) setPhase("ready");
     });
-    const timer = setTimeout(async () => {
-      const { data } = await supabase.auth.getSession();
-      setPhase((p) => (p === "checking" ? (isRecovery && data.session ? "ready" : "invalid") : p));
-    }, 1500);
+    void checkRecoverySession(
+      isRecovery,
+      () => supabase.auth.initialize(),
+      () => supabase.auth.getSession(),
+    ).then((next) => {
+      if (!cancelled) setPhase((current) => (current === "checking" ? next : current));
+    });
     return () => {
+      cancelled = true;
       sub.subscription.unsubscribe();
-      clearTimeout(timer);
     };
   }, []);
 
@@ -65,17 +67,28 @@ function ResetPasswordPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!valid || !match) return;
+    if (busy || !valid || !match) return;
     setBusy(true);
-    const { error } = await supabase.auth.updateUser({ password: pw });
-    setBusy(false);
-    if (error) {
-      if (/session|expired|invalid|jwt/i.test(error.message)) setPhase("invalid");
-      else toast.error(error.message);
-      return;
+    setFailure(null);
+    try {
+      const { error } = await supabase.auth.updateUser({ password: pw });
+      if (error) {
+        if (/session|expired|jwt/i.test(error.message)) setPhase("invalid");
+        else setFailure(authErrorMessage(error));
+        return;
+      }
+      // The password is already saved; a sign-out failure must not invite a second update.
+      try {
+        await supabase.auth.signOut();
+      } catch {
+        /* Login can retry signing out. */
+      }
+      setPhase("done");
+    } catch (error) {
+      setFailure(authErrorMessage(error));
+    } finally {
+      setBusy(false);
     }
-    await supabase.auth.signOut();
-    setPhase("done");
   }
 
   return (
@@ -126,7 +139,10 @@ function ResetPasswordPage() {
                   {RULES.map((_, i) => (
                     <span
                       key={i}
-                      className={"h-1 flex-1 rounded-full " + (i < passed ? (passed >= 4 ? "bg-primary" : "bg-urgent") : "bg-surface")}
+                      className={
+                        "h-1 flex-1 rounded-full " +
+                        (i < passed ? (passed >= 4 ? "bg-primary" : "bg-urgent") : "bg-surface")
+                      }
                     />
                   ))}
                 </div>
@@ -134,7 +150,13 @@ function ResetPasswordPage() {
                   {RULES.map((r) => {
                     const ok = r.test(pw);
                     return (
-                      <li key={r.label} className={"flex items-center gap-1.5 " + (ok ? "text-primary" : "text-muted-foreground")}>
+                      <li
+                        key={r.label}
+                        className={
+                          "flex items-center gap-1.5 " +
+                          (ok ? "text-primary" : "text-muted-foreground")
+                        }
+                      >
                         {ok ? <Check className="size-3" /> : <X className="size-3" />}
                         {r.label}
                       </li>
@@ -154,7 +176,17 @@ function ResetPasswordPage() {
                   <p className="text-xs text-urgent">Passwords don't match.</p>
                 ) : null}
               </div>
-              <Button type="submit" className="w-full" size="lg" disabled={!valid || !match || busy}>
+              {failure ? (
+                <p role="alert" className="text-sm text-destructive">
+                  {failure}
+                </p>
+              ) : null}
+              <Button
+                type="submit"
+                className="w-full"
+                size="lg"
+                disabled={!valid || !match || busy}
+              >
                 {busy ? <Loader2 className="size-4 animate-spin" /> : null}
                 Reset Password
               </Button>
