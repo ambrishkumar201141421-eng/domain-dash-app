@@ -874,3 +874,103 @@ html.dark .landing-minimal {
     padding: 10px;
   }
 }
+
+/* Match the signed-in homepage to /welcome without recoloring other routes. */
+html:has(.campus-home) {
+  --background: oklch(0.2 0.025 265);
+  --foreground: oklch(0.97 0.008 255);
+  --card: oklch(0.25 0.035 265);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.24 0.025 265);
+  --secondary-foreground: var(--foreground);
+  --surface: oklch(0.28 0.025 265);
+  --surface-foreground: var(--foreground);
+  --muted: var(--surface);
+  --muted-foreground: oklch(0.73 0.025 255);
+  --accent: var(--surface);
+  --accent-foreground: var(--foreground);
+  --primary: oklch(0.7 0.18 263);
+  --primary-foreground: oklch(0.208 0.042 265);
+  --border: oklch(0.35 0.025 265);
+  --input: oklch(0.48 0.025 265);
+  --ring: var(--primary);
+  --hustle: var(--muted-foreground);
+  --playground: var(--muted-foreground);
+  --lounge: var(--muted-foreground);
+  --gigs: var(--muted-foreground);
+  --hustle-soft: var(--secondary);
+  --playground-soft: var(--secondary);
+  --lounge-soft: var(--secondary);
+  --gigs-soft: var(--secondary);
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+html.light:has(.campus-home) {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.208 0.042 265);
+  --card: oklch(1 0 0);
+  --secondary: oklch(0.984 0.003 247);
+  --surface: oklch(0.968 0.007 247);
+  --muted-foreground: oklch(0.50 0.035 257);
+  --primary: oklch(0.546 0.245 263);
+  --primary-foreground: oklch(0.99 0 0);
+  --border: oklch(0.929 0.013 256);
+  --input: oklch(0.70 0.025 256);
+}
+html:has(.campus-home) header,
+html:has(.campus-home) nav[aria-label="Mobile navigation"] {
+  background: var(--background);
+  backdrop-filter: none;
+}
+.campus-home :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  color: var(--foreground);
+  letter-spacing: -0.035em;
+}
+.campus-home :is(h1, h2) {
+  font-weight: 600;
+}
+.campus-home > div:first-child {
+  padding-block: 12px 20px;
+}
+.campus-home > div:first-child p {
+  margin-top: 12px;
+  line-height: 1.8;
+}
+.campus-home > section {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+.campus-home .glass-card {
+  background: var(--card);
+  box-shadow: none;
+  border-radius: 10px;
+}
+.campus-home a.glass-card:hover,
+.campus-home article.glass-card:focus-within {
+  border-color: var(--primary);
+}
+.campus-home input {
+  background: var(--secondary);
+  border-radius: 8px;
+}
+.campus-home [role="group"] > button {
+  border-radius: 8px;
+}
+.campus-home [data-slot="button"] {
+  border-radius: 7px;
+  box-shadow: none;
+}
+.campus-home [aria-roledescription="slide"] > button {
+  border-radius: 12px;
+}
+.campus-home :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .campus-home > section {
+    padding-top: 36px;
+  }
+}

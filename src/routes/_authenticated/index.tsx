@@ -241,7 +241,7 @@ function Home() {
   );
 
   return (
-    <div className="space-y-10 lg:space-y-12">
+    <div className="campus-home space-y-10 lg:space-y-12">
       {/* 1. Welcome */}
       <div className="max-w-3xl">
         <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">What's happening on campus</h1>

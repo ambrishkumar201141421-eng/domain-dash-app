@@ -1,5 +1,10 @@
 # Roadmap
 
+## Homepage visual alignment
+
+- [x] Match homepage palette, cards and navigation to the welcome page without changing other screens
+- [x] Verify light/dark appearance, phone/tablet/desktop layouts and existing homepage controls
+
 ## Clean minimal landing redesign
 
 - [x] Simplify landing typography, colors and product presentation
