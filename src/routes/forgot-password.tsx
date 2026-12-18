@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { isCollegeEmail } from "@/lib/campus";
+import { requestPasswordReset } from "@/lib/password-reset";
 
 export const Route = createFileRoute("/forgot-password")({
   head: () => ({
@@ -26,23 +27,26 @@ function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
+    setFailure(null);
     if (!isCollegeEmail(email)) {
       toast.error("Use your official college email (.edu, .ac.in, .edu.in …)");
       return;
     }
     setBusy(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+    const result = await requestPasswordReset(() => supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
       redirectTo: `${window.location.origin}/reset-password`,
-    });
+    }));
     setBusy(false);
-    if (error && error.status === 429) {
-      toast.error("Too many requests. Please wait a few minutes and try again.");
+    if (!result.ok) {
+      setFailure(result.message);
       return;
     }
-    // Generic response either way — never reveal whether the account exists.
+    // An accepted request still does not confirm account existence or delivery.
     setSent(true);
   }
 
@@ -78,6 +82,7 @@ function ForgotPasswordPage() {
                   required
                 />
               </div>
+              {failure ? <p role="alert" className="text-sm text-destructive">{failure}</p> : null}
               <Button type="submit" className="w-full" size="lg" disabled={busy}>
                 {busy ? <Loader2 className="size-4 animate-spin" /> : null}
                 Send Reset Link
