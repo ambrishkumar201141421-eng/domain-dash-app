@@ -113,6 +113,13 @@
       "when": 1797583640317,
       "tag": "0015_secure_restricted_chat_and_profile_access",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797584318385,
+      "tag": "0016_restrict_campus_directory_reads_to_active_users",
+      "breakpoints": true
     }
   ]
 }

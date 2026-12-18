@@ -1,6 +1,9 @@
 # Roadmap
 
 ## Selected security fixes
+- [x] Restrict classmates' profile and event registration reads to active campus accounts; preserve own-record access
+- [x] Verify live directory access predicates for active, restricted, cross-campus and anonymous callers
+- [x] Keep the excluded handover-code attempt-limit finding separate from actual fixes
 - [x] Active-account protection on task chat and event conversation reads
 - [x] Active-account protection on handover-code retrieval and task completion
 - [x] Student profile edits cannot change ratings or rating counts
