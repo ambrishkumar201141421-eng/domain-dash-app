@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CampusLanding } from "@/components/CampusLanding";
 
-const title = "Campus Hustle — Connect, Help, Earn & Play on Campus";
+const title = "Campus Hustle — Make the most of your campus life";
 const description =
   "Join Campus Hustle, the free college community platform. Find study partners, sports teammates, everyday help, and new connections around your campus.";
 export const Route = createFileRoute("/welcome")({

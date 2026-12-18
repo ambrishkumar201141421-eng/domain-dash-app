@@ -1,5 +1,11 @@
 # Roadmap
 
+## Clean minimal landing redesign
+
+- [x] Simplify landing typography, colors and product presentation
+- [x] Update sections and navigation while preserving authentication and legal links
+- [x] Verify mobile, tablet, desktop, themes and navigation
+
 ## Premium landing page
 
 - [x] Add public landing page with scoped branding and illustrative product previews

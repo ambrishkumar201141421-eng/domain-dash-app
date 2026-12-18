@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   Bell,
   BookOpen,
   Check,
   CheckCheck,
   ChevronRight,
-  Code2,
   Coffee,
   GraduationCap,
   Home,
@@ -19,12 +17,9 @@ import {
   Plus,
   Search,
   ShieldCheck,
-  Sparkles,
-  Star,
   Trophy,
   Users,
   X,
-  Zap,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
@@ -33,51 +28,33 @@ const navigation = [
   { label: "Home", id: "home" },
   { label: "Explore", id: "explore" },
   { label: "How It Works", id: "how-it-works" },
-  { label: "Features", id: "features" },
+  { label: "Community", id: "community" },
   { label: "About", id: "about" },
 ];
 const categories = [
   {
     icon: BookOpen,
     name: "Academic Help",
-    detail: "Find study partners, assignment help, and coding buddies.",
+    detail: "Find study partners, assignment support and coding buddies.",
     section: "help",
-    tone: "blue",
   },
   {
     icon: Trophy,
     name: "Sports & Activities",
-    detail: "Find your next teammate. Get a game going.",
+    detail: "Discover teammates, organize games and find activity partners.",
     section: "sports",
-    tone: "teal",
   },
   {
-    icon: Zap,
+    icon: Package,
     name: "Quick Hustles",
-    detail: "A little help with errands, deliveries, and everyday tasks.",
+    detail: "Get help with errands, parcel pickup and everyday tasks.",
     section: "help",
-    tone: "orange",
   },
   {
     icon: Coffee,
-    name: "Social & Hangouts",
-    detail: "Meet people, explore interests, and make new connections.",
+    name: "Social Connections",
+    detail: "Meet new people, grab coffee and discover shared interests.",
     section: "hangouts",
-    tone: "orange",
-  },
-  {
-    icon: Code2,
-    name: "Technical Help",
-    detail: "Connect with students who can help with technical problems.",
-    section: "hustles",
-    tone: "blue",
-  },
-  {
-    icon: Users,
-    name: "Campus Community",
-    detail: "Discover what’s happening around your college.",
-    section: "events",
-    tone: "teal",
   },
 ];
 const examples = [
@@ -87,7 +64,6 @@ const examples = [
     title: "Need 3 more players for football.",
     detail: "Today · Sports Complex",
     initials: "AK",
-    tone: "teal",
     action: "Find a teammate",
   },
   {
@@ -96,7 +72,6 @@ const examples = [
     title: "Can someone collect my parcel?",
     detail: "Campus gate · Reward: ₹50",
     initials: "RS",
-    tone: "orange",
     action: "Offer help",
   },
   {
@@ -105,7 +80,6 @@ const examples = [
     title: "Looking for someone to discuss a project.",
     detail: "Electrical Engineering · Study together",
     initials: "MP",
-    tone: "blue",
     action: "Connect",
   },
   {
@@ -114,27 +88,14 @@ const examples = [
     title: "Anyone up for coffee?",
     detail: "Campus Café · Take a little break",
     initials: "SJ",
-    tone: "orange",
     action: "Join the plan",
   },
 ];
 const steps = [
-  [
-    "Join your campus",
-    "Sign up using your official college email and become part of your campus community.",
-  ],
-  [
-    "Discover or post",
-    "Find tasks, activities, and opportunities, or post something you need help with.",
-  ],
-  [
-    "Make a connection",
-    "Connect with another student and coordinate through private task-based chat.",
-  ],
-  [
-    "Complete & grow",
-    "Verify completion, exchange agreed rewards offline if applicable, and build your reputation.",
-  ],
+  ["Join your campus", "Sign up using your official college email."],
+  ["Explore", "Browse tasks, activities and opportunities."],
+  ["Connect", "Find students and coordinate through private chat when your request is accepted."],
+  ["Complete", "Complete tasks, verify completion and build your reputation."],
 ];
 
 function JoinLink({ className, short = false }: { className?: string; short?: boolean }) {
@@ -168,7 +129,7 @@ function ExampleCard({
   return (
     <article className={cn("landing-example-card", compact && "landing-example-compact")}>
       <div className="flex items-center justify-between gap-2">
-        <span className={cn("landing-category", `landing-tone-${example.tone}`)}>
+        <span className="landing-category">
           <Icon className="size-3.5" />
           {example.category}
         </span>
@@ -181,7 +142,7 @@ function ExampleCard({
           <span
             className={cn(
               "grid size-7 place-items-center rounded-full text-[10px] font-bold",
-              `landing-tone-${example.tone}`,
+              "bg-secondary text-muted-foreground",
             )}
           >
             {example.initials}
@@ -306,7 +267,11 @@ export function CampusLanding() {
     const sections = document.querySelectorAll<HTMLElement>("[data-landing-section]");
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        visible.sort(
+          (a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top),
+        );
+        if (visible[0]) setActive(visible[0].target.id);
       },
       { rootMargin: "-15% 0px -55% 0px", threshold: 0 },
     );
@@ -322,7 +287,10 @@ export function CampusLanding() {
     return () => window.removeEventListener("keydown", close);
   }, [menuOpen]);
   return (
-    <div className="campus-landing" data-testid={ready ? "landing-ready" : "landing-loading"}>
+    <div
+      className="campus-landing landing-minimal"
+      data-testid={ready ? "landing-ready" : "landing-loading"}
+    >
       <a className="landing-skip" href="#main-content">
         Skip to content
       </a>
@@ -398,64 +366,40 @@ export function CampusLanding() {
       </header>
       <main id="main-content">
         <section id="home" data-landing-section className="landing-hero">
-          <div className="landing-container grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:py-24">
+          <div className="landing-container grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:py-24">
             <div className="landing-reveal">
-              <span className="landing-eyebrow">
-                <span className="size-1.5 rounded-full bg-community" />
-                YOUR CAMPUS, A LITTLE MORE CONNECTED
-              </span>
-              <h1 className="mt-7 font-display text-[clamp(3.25rem,6vw,5.4rem)] font-bold leading-[1.04] tracking-[-0.06em]">
-                Your Campus.
-                <br />
-                Your People.
-                <br />
-                <span className="landing-gradient-text">Your Hustle.</span>
+              <p className="landing-kicker">THE COMMUNITY PLATFORM FOR COLLEGE STUDENTS</p>
+              <h1 className="mt-6 text-[clamp(2.75rem,4.6vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.055em]">
+                Make the most of your campus life.
               </h1>
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Need a helping hand, a football partner, a study buddy, or someone to grab coffee
-                with? Connect with verified students around you and make campus life more exciting.
+              <p className="mt-6 max-w-lg text-base leading-8 text-muted-foreground">
+                Find people who can help, discover activities, meet new friends and make everyday
+                campus life easier with Campus Hustle.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:items-start">
                 <JoinLink />
-                <a
-                  href="#how-it-works"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold sm:justify-start"
+                <Link
+                  to="/"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-medium sm:justify-start"
                 >
-                  Explore How It Works <ArrowDown className="size-4" />
-                </a>
+                  Explore the Platform <ArrowRight className="size-4" />
+                </Link>
               </div>
-              <p className="mt-5 text-xs text-muted-foreground">
-                Free forever. No subscriptions. No ads.
+              <p className="mt-5 text-xs leading-6 text-muted-foreground">
+                Free forever. No subscriptions. No advertisements.
               </p>
-              <div className="mt-8 flex items-center gap-2.5 border-t border-border pt-6">
-                <span className="grid size-8 place-items-center rounded-full bg-community/10 text-community">
-                  <ShieldCheck className="size-4" />
-                </span>
-                <p className="text-xs font-medium text-muted-foreground">
-                  Built for students. Powered by community.
-                </p>
-              </div>
             </div>
             <div className="landing-hero-composition">
-              <div className="landing-orbit landing-orbit-one" aria-hidden="true" />
-              <div className="landing-orbit landing-orbit-two" aria-hidden="true" />
-              <div className="landing-float-label">
-                <Trophy className="size-4 text-community" />
-                <span>Find your next teammate.</span>
-                <Sparkles className="size-3 text-energy" />
-              </div>
               <ProductPreview hero />
               <div className="landing-notification">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-community/10 text-community">
-                  <MessageCircle className="size-5" />
-                </span>
+                <MessageCircle className="size-4 shrink-0 text-muted-foreground" />
                 <div>
-                  <p className="text-xs font-semibold">A connection starts with a hello.</p>
+                  <p className="text-xs font-medium">A connection starts with a hello.</p>
                   <p className="mt-1 text-[10px] text-muted-foreground">
                     Example · Chat opens after acceptance
                   </p>
                 </div>
-                <CheckCheck className="size-4 shrink-0 text-community" />
+                <CheckCheck className="ml-auto size-4 shrink-0 text-muted-foreground" />
               </div>
             </div>
           </div>
@@ -464,189 +408,135 @@ export function CampusLanding() {
               {[
                 "Verified college emails",
                 "Your own campus community",
-                "100% free for students",
+                "Free for every student",
               ].map((text) => (
                 <span
                   key={text}
-                  className="flex items-center justify-center gap-2 text-xs font-medium text-muted-foreground"
+                  className="flex items-center justify-center gap-2 text-xs text-muted-foreground"
                 >
-                  <Check className="size-4 text-community" />
+                  <Check className="size-4" />
                   {text}
                 </span>
               ))}
             </div>
           </div>
         </section>
-        <section id="explore" data-landing-section className="landing-section landing-container">
-          <div className="landing-section-heading">
-            <div>
-              <p className="landing-kicker">A CAMPUS FULL OF POSSIBILITIES</p>
-              <h2>Campus life is better together.</h2>
-              <p>Whatever you need, there’s probably someone around campus who can help.</p>
-            </div>
-            <Link to="/" className="landing-text-link">
-              Explore your campus <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map(({ icon: Icon, name, detail, section, tone }, i) => (
-              <Link key={name} to="/" hash={section} className="landing-category-card">
-                <div className="flex items-center justify-between">
-                  <span className={cn("landing-icon", `landing-tone-${tone}`)}>
-                    <Icon className="size-6" />
-                  </span>
-                  <span className="font-display text-xs text-muted-foreground">0{i + 1}</span>
-                </div>
-                <h3 className="mt-6 font-display text-lg font-bold">{name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-primary">
-                  Find your connection <ArrowRight className="size-3.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section id="how-it-works" data-landing-section className="landing-soft-section">
-          <div className="landing-section landing-container">
-            <div className="landing-centered-heading">
-              <p className="landing-kicker">FROM A SMALL ASK TO A REAL CONNECTION</p>
-              <h2>Getting things done is easier together.</h2>
-              <p>Four simple steps. A whole campus of possibilities.</p>
-            </div>
-            <div className="landing-steps">
-              {steps.map(([title, detail], i) => (
-                <article key={title} className="relative">
-                  <span className="landing-step-number">0{i + 1}</span>
-                  <h3 className="mt-5 font-display text-base font-bold">{title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{detail}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section id="features" data-landing-section className="landing-section landing-container">
-          <div className="landing-centered-heading">
-            <p className="landing-kicker">LESS SEARCHING. MORE CONNECTING.</p>
-            <h2>
-              Everything your campus needs.
-              <br className="hidden sm:block" /> One platform.
+        <section id="about" data-landing-section className="landing-section landing-container">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
+            <h2 className="landing-editorial-title">
+              Everything happening around your campus, in one place.
             </h2>
-            <p>
-              A helping hand, a new plan, or your next teammate. It’s all closer than you think.
-            </p>
-          </div>
-          <div className="landing-dashboard-frame">
-            <ProductPreview />
-            <p className="mt-4 text-center text-xs text-muted-foreground">
-              Illustrative product preview. These are example posts, not live campus activity.
-            </p>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {[
-              { icon: Trophy, text: "Find your next football teammate." },
-              { icon: BookOpen, text: "Get a fresh perspective on your assignment." },
-              { icon: Coffee, text: "Turn a coffee break into a new connection." },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3 text-sm font-medium">
-                <Icon className="size-5 shrink-0 text-primary" />
-                {text}
-              </div>
-            ))}
+            <div className="self-center">
+              <p className="text-base leading-8 text-muted-foreground">
+                From finding a football partner to getting help with assignments, Campus Hustle
+                makes it easier to connect with students around you.
+              </p>
+              <p className="mt-5 text-sm leading-7 text-muted-foreground">
+                One Campus. Endless Connections. A community where you can ask for help today and be
+                someone’s helping hand tomorrow.
+              </p>
+            </div>
           </div>
         </section>
-        <section id="about" data-landing-section className="landing-soft-section">
-          <div className="landing-section landing-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="landing-section-heading !block">
-              <p className="landing-kicker">SMALL MOMENTS. MEANINGFUL CONNECTIONS.</p>
-              <h2>
-                More than just
-                <br />
-                another campus app.
-              </h2>
-              <p>One Campus. Endless Connections.</p>
-              <p className="!mt-6">
-                Campus Hustle brings everyday help and shared interests into one college community.
-                Ask for help today. Be someone’s helping hand tomorrow.
-              </p>
-              <JoinLink className="mt-7" />
+        <section id="explore" data-landing-section className="landing-soft-section">
+          <div className="landing-section landing-container">
+            <div className="landing-section-heading">
+              <div>
+                <p className="landing-kicker">SMALL ASKS. MEANINGFUL CONNECTIONS.</p>
+                <h2>Made for everyday campus life.</h2>
+              </div>
+              <Link to="/" className="landing-text-link">
+                Explore your campus <ArrowRight className="size-4" />
+              </Link>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {[
-                {
-                  icon: GraduationCap,
-                  title: "One campus community",
-                  text: "Connect with verified students from your own college.",
-                },
-                {
-                  icon: Zap,
-                  title: "Help goes both ways",
-                  text: "Ask for help today. Help someone tomorrow.",
-                },
-                {
-                  icon: Users,
-                  title: "Find your people",
-                  text: "Discover sports partners, study buddies, and social activities.",
-                },
-                {
-                  icon: Star,
-                  title: "Build your reputation",
-                  text: "Complete tasks, receive ratings, and build trust within your campus.",
-                },
-              ].map(({ icon: Icon, title, text }) => (
-                <article key={title} className="rounded-2xl border border-border bg-card p-6">
-                  <Icon className="size-6 text-primary" />
-                  <h3 className="mt-5 font-display text-base font-bold">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                </article>
+            <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              {categories.map(({ icon: Icon, name, detail, section }) => (
+                <Link key={name} to="/" hash={section} className="landing-category-card">
+                  <Icon className="size-6 text-muted-foreground" />
+                  <h3 className="mt-5 text-lg font-semibold">{name}</h3>
+                  <p className="mt-2 max-w-md text-sm leading-7 text-muted-foreground">{detail}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-primary">
+                    Explore <ArrowRight className="size-3.5" />
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
         </section>
         <section
-          id="trust"
-          className="landing-section landing-container grid items-center gap-12 lg:grid-cols-2"
+          id="how-it-works"
+          data-landing-section
+          className="landing-section landing-container"
         >
-          <div className="landing-trust-art" aria-hidden="true">
-            <div className="landing-trust-ring">
-              <div className="landing-trust-ring-inner">
-                <ShieldCheck className="size-20 text-primary" />
+          <div className="landing-section-heading">
+            <div>
+              <p className="landing-kicker">YOUR NEXT CONNECTION STARTS HERE</p>
+              <h2>Simple to join. Easy to use.</h2>
+            </div>
+          </div>
+          <div className="landing-steps">
+            {steps.map(([title, detail], i) => (
+              <article key={title} className="relative">
+                <span className="landing-step-number">0{i + 1}</span>
+                <h3 className="mt-5 text-base font-semibold">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="product" className="landing-soft-section">
+          <div className="landing-section landing-container">
+            <div className="landing-centered-heading">
+              <p className="landing-kicker">ONE PLACE FOR YOUR CAMPUS</p>
+              <h2>A better way to experience your campus.</h2>
+              <p>Find help, make plans, and build your reputation with the people around you.</p>
+            </div>
+            <div className="landing-dashboard-frame">
+              <ProductPreview />
+            </div>
+            <p className="mt-5 text-center text-xs leading-6 text-muted-foreground">
+              Illustrative product preview based on Campus Hustle features. Example posts, not live
+              campus activity.
+            </p>
+          </div>
+        </section>
+        <section
+          id="community"
+          data-landing-section
+          className="landing-section landing-container grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+        >
+          <div className="landing-section-heading !block !mb-0">
+            <p className="landing-kicker">A COMMUNITY WITH ACCOUNTABILITY</p>
+            <h2>Built on trust and community.</h2>
+            <p>
+              Connect with verified students from your own college. Private conversations, clear
+              expectations, and honest feedback help make every interaction more considered.
+            </p>
+            <p>
+              Verification and ratings provide context—not a guarantee of another student’s conduct.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+            <div className="flex items-center gap-3 border-b border-border pb-5">
+              <ShieldCheck className="size-6 text-primary" />
+              <div>
+                <p className="text-sm font-semibold">Your campus community</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Designed around verified college accounts
+                </p>
               </div>
             </div>
-            <span className="landing-trust-badge landing-trust-badge-one">
-              <GraduationCap className="size-4 text-primary" />
-              College email verified
-            </span>
-            <span className="landing-trust-badge landing-trust-badge-two">
-              <LockKeyhole className="size-4 text-community" />
-              Private conversations
-            </span>
-            <span className="landing-trust-badge landing-trust-badge-three">
-              <Star className="size-4 text-energy" />
-              Reputation that grows
-            </span>
-          </div>
-          <div className="landing-section-heading !block">
-            <p className="landing-kicker">BUILT WITH TRUST IN MIND</p>
-            <h2>
-              Your campus.
-              <br />
-              Your community. Your trust.
-            </h2>
-            <p>
-              We believe campus connections should feel safe and trustworthy. Campus Hustle is
-              designed around verified student communities and transparent interactions.
-            </p>
-            <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+            <ul className="mt-5 grid gap-5 text-sm">
               {[
                 "College email verification",
                 "College-specific communities",
-                "Task-based private messaging",
-                "User reporting & moderation",
-                "Ratings and reviews",
-                "Completion verification",
+                "Private task-based chat",
+                "User ratings and reviews",
+                "Reporting and moderation",
+                "Task completion verification",
               ].map((text) => (
-                <li key={text} className="flex items-start gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-community" />
+                <li key={text} className="flex items-start gap-3">
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                   {text}
                 </li>
               ))}
@@ -656,33 +546,27 @@ export function CampusLanding() {
         <section id="free" className="landing-container pb-20">
           <div className="landing-free-panel grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <span className="landing-eyebrow">
-                <Sparkles className="size-3.5" />
-                FREE ISN’T A PLAN. IT’S THE POINT.
-              </span>
-              <h2 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl">
-                Everything you need.
+              <p className="landing-kicker">FREE IS THE POINT</p>
+              <h2 className="landing-editorial-title mt-4">
+                Everything included.
                 <br />
-                Nothing to pay.
+                Absolutely free.
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Campus Hustle is free for every student. No subscriptions, no premium plans, and no
-                advertisements. Just a better way to experience campus life.
+              <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">
+                Campus Hustle is free for every student. No payment processing. Just a simpler way
+                to experience campus life.
               </p>
             </div>
-            <ul className="grid gap-4 text-sm sm:grid-cols-2">
+            <ul className="grid gap-4 text-sm">
               {[
-                "Free registration",
-                "All core features included",
-                "Unlimited access to available campus features",
+                "No subscriptions",
                 "No premium membership",
                 "No advertisements",
-                "No hidden subscription fees",
+                "No hidden platform charges",
+                "Equal access to all core features",
               ].map((text) => (
-                <li key={text} className="flex items-start gap-2.5">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-community/15 text-community">
-                    <Check className="size-3.5" />
-                  </span>
+                <li key={text} className="flex items-center gap-3">
+                  <Check className="size-4 shrink-0 text-primary" />
                   {text}
                 </li>
               ))}
@@ -691,21 +575,11 @@ export function CampusLanding() {
         </section>
         <section className="landing-container pb-20">
           <div className="landing-final-cta">
-            <span className="landing-kicker !text-primary-foreground/75">
-              ONE CAMPUS. ENDLESS CONNECTIONS.
-            </span>
-            <h2 className="mt-5 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Your campus is full
-              <br />
-              of possibilities.
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-primary-foreground/80 sm:text-base">
-              Meet people, find help, discover activities, and make every day on campus count.
+            <h2 className="landing-editorial-title">Your campus. Your people. Your hustle.</h2>
+            <p className="mt-5 text-base leading-7 text-muted-foreground">
+              Join your campus community and make every day more connected.
             </p>
-            <JoinLink className="mx-auto mt-8 !bg-card !text-primary" />
-            <p className="mt-5 text-xs text-primary-foreground/75">
-              Your next campus connection starts here.
-            </p>
+            <JoinLink className="mt-8" />
           </div>
         </section>
       </main>
