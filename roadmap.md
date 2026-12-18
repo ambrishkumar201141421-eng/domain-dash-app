@@ -1,5 +1,13 @@
 # Roadmap
 
+## Premium landing page
+
+- [x] Add public landing page with scoped branding and illustrative product previews
+- [x] Connect existing login, signup, exploration and theme controls
+- [x] Test navigation and layouts across phone, tablet and desktop
+- [ ] Footer legal/contact links — waits on real documents and contact details
+- [x] Keep the public landing page at /welcome and the student feed at /
+
 ## Full responsive layout
 
 - [x] Replace the mobile-only shared frame with adaptive navigation and wide desktop containers

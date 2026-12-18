@@ -18,3 +18,5 @@
 - Approved student email domains are `public.is_college_domain()` (regex for .edu/.ac.xx plus an explicit extra list); `current_domain()` and `ensure_profile` derive campus from the confirmed auth email, direct profile inserts are disabled, and `EXTRA_COLLEGE_DOMAINS` in src/lib/campus.ts mirrors the extra list for form hints.
 - Task completion is possible only through `complete_task`; the task update policy rejects direct Completed states and timestamps, while `accept_applicant` generates handover PINs with pgcrypto.
 - `has_role` exposes only the caller's roles unless the caller is an admin, and `review_flag` requires an active admin so suspended staff cannot moderate accounts.
+
+- The public landing page uses scoped semantic tokens, so marketing branding does not recolor authenticated screens. Keep public landing content outside the authentication gate and preserve the existing feed URL until an address change is approved.

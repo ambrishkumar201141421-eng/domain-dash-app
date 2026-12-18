@@ -10,6 +10,8 @@ import { isCollegeEmail, domainOf } from "@/lib/campus";
 import { authErrorMessage, isStrongPassword } from "@/lib/auth-flow";
 
 export const Route = createFileRoute("/login")({
+  validateSearch: (search: Record<string, unknown>): { mode?: "signin" | "signup" } =>
+    search["mode"] === "signin" || search["mode"] === "signup" ? { mode: search["mode"] } : {},
   head: () => ({
     meta: [
       { title: "Sign in with your college email — Campus Hustle" },
@@ -32,7 +34,11 @@ export const Route = createFileRoute("/login")({
 
 function LoginPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signup");
+  const search = Route.useSearch();
+  const [mode, setMode] = useState<"signin" | "signup">(search.mode ?? "signup");
+  useEffect(() => {
+    setMode(search.mode ?? "signup");
+  }, [search.mode]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -112,6 +118,9 @@ function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-8 sm:max-w-lg sm:px-6 sm:py-12">
+      <Link to="/welcome" className="mb-6 text-center text-sm font-semibold text-primary">
+        Discover Campus Hustle
+      </Link>
       <div className="mb-8 text-center">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/15 text-primary">
           <GraduationCap className="size-7" />
