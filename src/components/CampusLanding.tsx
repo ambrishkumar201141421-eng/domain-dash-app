@@ -710,7 +710,7 @@ export function CampusLanding() {
         </section>
       </main>
       <footer className="border-t border-border">
-        <div className="landing-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+        <div className="landing-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Link to="/welcome" aria-label="Campus Hustle welcome">
               <Brand />
@@ -759,6 +759,35 @@ export function CampusLanding() {
               </Link>
               <Link to="/" className="block text-sm text-muted-foreground hover:text-primary">
                 Campus feed
+              </Link>
+            </nav>
+          </div>
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider">Trust & legal</h2>
+            <nav aria-label="Footer legal" className="mt-4 space-y-3">
+              <Link
+                to="/privacy-policy"
+                className="block text-sm text-muted-foreground hover:text-primary"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/terms-of-service"
+                className="block text-sm text-muted-foreground hover:text-primary"
+              >
+                Terms of Service
+              </Link>
+              <Link
+                to="/community-guidelines"
+                className="block text-sm text-muted-foreground hover:text-primary"
+              >
+                Community Guidelines
+              </Link>
+              <Link
+                to="/contact"
+                className="block text-sm text-muted-foreground hover:text-primary"
+              >
+                Contact Us
               </Link>
             </nav>
           </div>

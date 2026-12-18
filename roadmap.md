@@ -5,7 +5,10 @@
 - [x] Add public landing page with scoped branding and illustrative product previews
 - [x] Connect existing login, signup, exploration and theme controls
 - [x] Test navigation and layouts across phone, tablet and desktop
-- [ ] Footer legal/contact links — waits on real documents and contact details
+- [x] Write review-ready Privacy Policy, Terms, Guidelines and Contact pages
+- [x] Connect footer and verify public pages, themes and phone layouts
+- [ ] Official support/legal contact emails — waits on the user
+- [ ] Legal approval, retention and deletion process — waits on owner review
 - [x] Keep the public landing page at /welcome and the student feed at /
 
 ## Full responsive layout
