@@ -7,6 +7,9 @@
 - [x] Run regression tests and browser auth-flow checks
 
 ## Selected security fixes
+- [x] Revoke withdrawn applicants' chat-detail access while preserving organiser access
+- [x] Enforce active-account access for campus event reads
+- [x] Hide handover codes from direct task reads and verify ordinary task reads remain available
 - [x] Restrict classmates' profile and event registration reads to active campus accounts; preserve own-record access
 - [x] Verify live directory access predicates for active, restricted, cross-campus and anonymous callers
 - [x] Keep the excluded handover-code attempt-limit finding separate from actual fixes

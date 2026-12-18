@@ -127,6 +127,13 @@
       "when": 1797585626046,
       "tag": "0017_reject_mistyped_college_mail_domain",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797585951829,
+      "tag": "0018_protect_withdrawn_chats_events_and_handover_codes",
+      "breakpoints": true
     }
   ]
 }
