@@ -3,7 +3,6 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { scanText } from "@/lib/moderation";
 import { validateTaskInput, taskSaveErrorMessage } from "@/lib/task-input";
 
-
 export class ModerationError extends Error {
   terms: string[];
   suspendedUntil: string | null;
@@ -46,10 +45,20 @@ export const createTaskChecked = createServerFn({ method: "POST" })
       };
     }
 
-    const terms = scanText(data.title, data.description, data.reward ?? "", data.locationNote ?? "");
+    const terms = scanText(
+      data.title,
+      data.description,
+      data.reward ?? "",
+      data.locationNote ?? "",
+    );
     if (terms.length > 0) {
       const { data: updated, error } = await supabase.rpc("record_violation", {
-        p_content: [data.title, data.description ?? "", data.reward ?? "", data.locationNote ?? ""].join(" | "),
+        p_content: [
+          data.title,
+          data.description ?? "",
+          data.reward ?? "",
+          data.locationNote ?? "",
+        ].join(" | "),
         p_terms: terms,
         p_context: "task",
       });
