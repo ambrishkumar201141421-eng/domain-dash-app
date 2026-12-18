@@ -13,7 +13,10 @@ export const Route = createFileRoute("/forgot-password")({
   head: () => ({
     meta: [
       { title: "Forgot password — Campus Hustle" },
-      { name: "description", content: "Reset your Campus Hustle password with your registered college email." },
+      {
+        name: "description",
+        content: "Reset your Campus Hustle password with your registered college email.",
+      },
       { property: "og:title", content: "Forgot password — Campus Hustle" },
       { property: "og:description", content: "Securely reset your Campus Hustle password." },
       { property: "og:type", content: "website" },
@@ -38,9 +41,11 @@ function ForgotPasswordPage() {
       return;
     }
     setBusy(true);
-    const result = await requestPasswordReset(() => supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-      redirectTo: `${window.location.origin}/reset-password`,
-    }));
+    const result = await requestPasswordReset(() =>
+      supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+        redirectTo: `${window.location.origin}/reset-password`,
+      }),
+    );
     setBusy(false);
     if (!result.ok) {
       setFailure(result.message);
@@ -51,8 +56,8 @@ function ForgotPasswordPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">
-      <div className="glass-card rounded-2xl p-5">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-8 sm:max-w-lg sm:px-6 sm:py-12">
+      <div className="glass-card rounded-2xl p-5 sm:p-8">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/15 text-primary">
           {sent ? <MailCheck className="size-7" /> : <KeyRound className="size-7" />}
         </span>
@@ -66,8 +71,8 @@ function ForgotPasswordPage() {
         ) : (
           <>
             <p className="mt-2 text-center text-sm text-muted-foreground">
-              Enter your registered college email address and we'll send you a secure password
-              reset link.
+              Enter your registered college email address and we'll send you a secure password reset
+              link.
             </p>
             <form onSubmit={submit} className="mt-5 space-y-4">
               <div className="space-y-1.5">
@@ -82,7 +87,11 @@ function ForgotPasswordPage() {
                   required
                 />
               </div>
-              {failure ? <p role="alert" className="text-sm text-destructive">{failure}</p> : null}
+              {failure ? (
+                <p role="alert" className="text-sm text-destructive">
+                  {failure}
+                </p>
+              ) : null}
               <Button type="submit" className="w-full" size="lg" disabled={busy}>
                 {busy ? <Loader2 className="size-4 animate-spin" /> : null}
                 Send Reset Link

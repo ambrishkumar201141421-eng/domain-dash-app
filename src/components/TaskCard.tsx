@@ -13,9 +13,9 @@ export function TaskCard({ task, isMine }: { task: TaskWithPoster; isMine?: bool
     <Link
       to="/task/$id"
       params={{ id: String(task.id) }}
-      className="glass-card block rounded-2xl p-4 transition-transform active:scale-[0.99]"
+      className="glass-card block h-full rounded-2xl p-4 transition-transform active:scale-[0.99] sm:p-5"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span
           className={cn(
             "rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide",
@@ -57,8 +57,12 @@ export function TaskCard({ task, isMine }: { task: TaskWithPoster; isMine?: bool
         ) : null}
       </div>
 
-      <div className="mt-3 flex items-center gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
-        <UserAvatar url={task.poster?.avatar_url} name={task.poster?.full_name} className="size-6 text-[10px]" />
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
+        <UserAvatar
+          url={task.poster?.avatar_url}
+          name={task.poster?.full_name}
+          className="size-6 shrink-0 text-[10px]"
+        />
         <span className="font-medium text-card-foreground">{task.poster?.full_name}</span>
         <span className="inline-flex items-center gap-1">
           <Star className="size-3.5 fill-primary text-primary" />

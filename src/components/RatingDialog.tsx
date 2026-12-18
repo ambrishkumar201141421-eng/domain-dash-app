@@ -59,7 +59,7 @@ export function RatingDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[340px] rounded-2xl">
+      <DialogContent className="sm:max-w-[340px]">
         <DialogHeader>
           <DialogTitle>Rate {revieweeName}</DialogTitle>
           <DialogDescription>

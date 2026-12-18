@@ -103,52 +103,54 @@ function AdminPage() {
             {pending.length === 0 ? (
               <p className="text-sm text-muted-foreground">Nothing to review right now.</p>
             ) : (
-              pending.map((f) => (
-                <div key={f.id} className="glass-card space-y-3 rounded-2xl p-4">
-                  <div className="flex items-start gap-2">
-                    <div>
-                      <p className="font-semibold">{f.student?.full_name ?? "Student"}</p>
-                      <p className="text-[11px] text-muted-foreground">
-                        {f.student?.college_domain} · {relativeTime(f.created_at)}
-                      </p>
-                    </div>
-                    <span className="ml-auto rounded-full bg-surface px-2 py-1 text-[11px] text-muted-foreground">
-                      {f.context}
-                    </span>
-                  </div>
-                  <p className="rounded-xl bg-surface p-3 text-sm">{f.content}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {f.matched_terms.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full bg-urgent/15 px-2 py-0.5 text-[11px] font-medium text-urgent"
-                      >
-                        {t}
+              <div className="grid items-start gap-3 md:grid-cols-2 2xl:grid-cols-3">
+                {pending.map((f) => (
+                  <div key={f.id} className="glass-card space-y-3 rounded-2xl p-4">
+                    <div className="flex items-start gap-2">
+                      <div>
+                        <p className="font-semibold">{f.student?.full_name ?? "Student"}</p>
+                        <p className="text-[11px] text-muted-foreground">
+                          {f.student?.college_domain} · {relativeTime(f.created_at)}
+                        </p>
+                      </div>
+                      <span className="ml-auto rounded-full bg-surface px-2 py-1 text-[11px] text-muted-foreground">
+                        {f.context}
                       </span>
-                    ))}
+                    </div>
+                    <p className="rounded-xl bg-surface p-3 text-sm">{f.content}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {f.matched_terms.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full bg-urgent/15 px-2 py-0.5 text-[11px] font-medium text-urgent"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        className="flex-1"
+                        disabled={decide.isPending}
+                        onClick={() => decide.mutate({ flagId: f.id, guilty: false })}
+                      >
+                        <ShieldCheck className="size-4" />
+                        Clear
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        className="flex-1"
+                        disabled={decide.isPending}
+                        onClick={() => decide.mutate({ flagId: f.id, guilty: true })}
+                      >
+                        <ShieldX className="size-4" />
+                        Found guilty
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex gap-2">
-                    <Button
-                      variant="outline"
-                      className="flex-1"
-                      disabled={decide.isPending}
-                      onClick={() => decide.mutate({ flagId: f.id, guilty: false })}
-                    >
-                      <ShieldCheck className="size-4" />
-                      Clear
-                    </Button>
-                    <Button
-                      variant="destructive"
-                      className="flex-1"
-                      disabled={decide.isPending}
-                      onClick={() => decide.mutate({ flagId: f.id, guilty: true })}
-                    >
-                      <ShieldX className="size-4" />
-                      Found guilty
-                    </Button>
-                  </div>
-                </div>
-              ))
+                ))}
+              </div>
             )}
           </section>
 
@@ -157,24 +159,26 @@ function AdminPage() {
               <h2 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
                 Decided
               </h2>
-              {handled.map((f) => (
-                <div key={f.id} className="glass-card rounded-2xl p-3 text-sm">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold">{f.student?.full_name ?? "Student"}</span>
-                    <span
-                      className={
-                        "ml-auto rounded-full px-2 py-0.5 text-[11px] font-semibold " +
-                        (f.review_status === "guilty"
-                          ? "bg-urgent/15 text-urgent"
-                          : "bg-surface text-muted-foreground")
-                      }
-                    >
-                      {f.review_status === "guilty" ? "Permanently suspended" : "Cleared"}
-                    </span>
+              <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+                {handled.map((f) => (
+                  <div key={f.id} className="glass-card rounded-2xl p-3 text-sm">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold">{f.student?.full_name ?? "Student"}</span>
+                      <span
+                        className={
+                          "ml-auto rounded-full px-2 py-0.5 text-[11px] font-semibold " +
+                          (f.review_status === "guilty"
+                            ? "bg-urgent/15 text-urgent"
+                            : "bg-surface text-muted-foreground")
+                        }
+                      >
+                        {f.review_status === "guilty" ? "Permanently suspended" : "Cleared"}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">{f.content}</p>
                   </div>
-                  <p className="mt-1 text-xs text-muted-foreground">{f.content}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </section>
           ) : null}
         </>
@@ -295,8 +299,9 @@ function EventsAdmin() {
         </p>
       </div>
 
-      <div className="glass-card space-y-3 rounded-2xl p-4">
+      <div className="glass-card space-y-3 rounded-2xl p-4 sm:p-6 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
         <Input
+          className="md:col-span-2"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Event title"
@@ -326,6 +331,7 @@ function EventsAdmin() {
           maxLength={160}
         />
         <Textarea
+          className="md:col-span-2"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Description"
@@ -338,7 +344,7 @@ function EventsAdmin() {
           placeholder="Venue (optional)"
           maxLength={120}
         />
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid gap-2 sm:grid-cols-2 md:col-span-2">
           <label className="space-y-1 text-xs text-muted-foreground">
             Starts
             <Input
@@ -386,7 +392,7 @@ function EventsAdmin() {
           ))}
         </div>
         <Button
-          className="w-full"
+          className="w-full md:col-span-2"
           disabled={create.isPending || !title.trim()}
           onClick={() => create.mutate()}
         >
@@ -400,9 +406,12 @@ function EventsAdmin() {
           <Loader2 className="size-5 animate-spin text-primary" />
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="grid gap-3 xl:grid-cols-2">
           {(events ?? []).map((e) => (
-            <div key={e.id} className="glass-card flex items-center gap-3 rounded-2xl p-3 text-sm">
+            <div
+              key={e.id}
+              className="glass-card flex flex-wrap items-center gap-3 rounded-2xl p-3 text-sm"
+            >
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{e.title}</p>
                 <p className="text-xs text-muted-foreground">

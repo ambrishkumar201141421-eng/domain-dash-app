@@ -13,7 +13,8 @@ export const Route = createFileRoute("/_authenticated/chats")({
       { title: "Your campus chats — Campus Hustle" },
       {
         name: "description",
-        content: "Private text conversations and requests with the students you're helping, playing or hanging out with.",
+        content:
+          "Private text conversations and requests with the students you're helping, playing or hanging out with.",
       },
       { property: "og:title", content: "Your campus chats — Campus Hustle" },
       {
@@ -39,7 +40,8 @@ type EventConnection = {
 function statusLine(c: Chat, mine: boolean) {
   const requestMode = c.task ? isRequestMode(c.task.category) : false;
   if (!requestMode) return mine ? "Wants to help you" : "You offered to help";
-  if (c.status === "Pending") return mine ? "Wants to join · tap to review" : "Request sent · waiting";
+  if (c.status === "Pending")
+    return mine ? "Wants to join · tap to review" : "Request sent · waiting";
   if (c.status === "Accepted") return mine ? "Accepted · chat open" : "Accepted · chat open";
   if (c.status === "Declined") return "Declined";
   return "Withdrawn";
@@ -75,7 +77,12 @@ function ChatsList() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Chats & requests</h1>
+      <div>
+        <h1 className="text-2xl font-bold sm:text-3xl">Chats & requests</h1>
+        <p className="text-sm text-muted-foreground">
+          Private conversations and requests with your campus connections.
+        </p>
+      </div>
 
       {chats.length === 0 ? (
         <div className="glass-card grid place-items-center rounded-2xl px-6 py-14 text-center">
@@ -86,12 +93,13 @@ function ChatsList() {
           </p>
         </div>
       ) : (
-        <ul className="space-y-2">
+        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {chats.map((c) => {
             const mine = c.poster_id === user.id;
             const other = mine ? c.applicant : c.poster;
             const meta = c.task ? CATEGORY_META[c.task.category] : null;
-            const pendingForMe = mine && c.status === "Pending" && c.task && isRequestMode(c.task.category);
+            const pendingForMe =
+              mine && c.status === "Pending" && c.task && isRequestMode(c.task.category);
             return (
               <li key={c.id}>
                 <Link
@@ -99,11 +107,20 @@ function ChatsList() {
                   params={{ id: String(pendingForMe ? c.task_id : c.id) }}
                   className="glass-card flex items-center gap-3 rounded-2xl p-3"
                 >
-                  <UserAvatar url={other?.avatar_url} name={other?.full_name} className="size-10 text-sm" />
+                  <UserAvatar
+                    url={other?.avatar_url}
+                    name={other?.full_name}
+                    className="size-10 text-sm"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-1.5 truncate text-sm font-semibold">
                       {other?.full_name}
-                      {pendingForMe ? <span className="size-2 rounded-full bg-urgent" aria-label="Needs a reply" /> : null}
+                      {pendingForMe ? (
+                        <span
+                          className="size-2 rounded-full bg-urgent"
+                          aria-label="Needs a reply"
+                        />
+                      ) : null}
                     </p>
                     {c.task ? (
                       <p className="truncate text-xs">
@@ -113,7 +130,9 @@ function ChatsList() {
                     ) : null}
                     <p className="truncate text-xs text-muted-foreground">{statusLine(c, mine)}</p>
                   </div>
-                  <span className="text-[11px] text-muted-foreground">{relativeTime(c.created_at)}</span>
+                  <span className="shrink-0 text-[11px] text-muted-foreground">
+                    {relativeTime(c.created_at)}
+                  </span>
                 </Link>
               </li>
             );
@@ -126,7 +145,7 @@ function ChatsList() {
           <h2 className="pt-2 text-sm font-bold uppercase tracking-wide text-muted-foreground">
             Event connections
           </h2>
-          <ul className="space-y-2">
+          <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {(connections ?? []).map((c) => {
               const other = c.from_user === user.id ? c.to : c.from;
               return (
@@ -136,12 +155,18 @@ function ChatsList() {
                     params={{ id: String(c.id) }}
                     className="glass-card flex items-center gap-3 rounded-2xl p-3"
                   >
-                    <UserAvatar url={other?.avatar_url} name={other?.full_name} className="size-10 text-sm" />
+                    <UserAvatar
+                      url={other?.avatar_url}
+                      name={other?.full_name}
+                      className="size-10 text-sm"
+                    />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">{other?.full_name}</p>
                       <p className="truncate text-xs text-muted-foreground">Event match</p>
                     </div>
-                    <span className="text-[11px] text-muted-foreground">{relativeTime(c.created_at)}</span>
+                    <span className="shrink-0 text-[11px] text-muted-foreground">
+                      {relativeTime(c.created_at)}
+                    </span>
                   </Link>
                 </li>
               );

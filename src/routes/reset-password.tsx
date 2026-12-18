@@ -92,8 +92,8 @@ function ResetPasswordPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">
-      <div className="glass-card rounded-2xl p-5">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-8 sm:max-w-lg sm:px-6 sm:py-12">
+      <div className="glass-card rounded-2xl p-5 sm:p-8">
         {phase === "checking" ? (
           <div className="grid place-items-center py-10">
             <Loader2 className="size-6 animate-spin text-primary" />

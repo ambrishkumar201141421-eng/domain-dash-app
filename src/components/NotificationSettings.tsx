@@ -18,7 +18,10 @@ export function NotificationSettings({ userId, enabled }: { userId: string; enab
 
   async function toggle(value: boolean) {
     setOn(value);
-    const { error } = await supabase.from("profiles").update({ notify_campus_tasks: value }).eq("id", userId);
+    const { error } = await supabase
+      .from("profiles")
+      .update({ notify_campus_tasks: value })
+      .eq("id", userId);
     if (error) {
       setOn(!value);
       toast.error("Couldn't save your notification setting");
@@ -37,9 +40,11 @@ export function NotificationSettings({ userId, enabled }: { userId: string; enab
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface text-primary">
           <Bell className="size-4" />
         </span>
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">Task notifications</p>
-          <p className="text-xs text-muted-foreground">Notify me whenever a new task is posted on my campus.</p>
+          <p className="text-xs text-muted-foreground">
+            Notify me whenever a new task is posted on my campus.
+          </p>
         </div>
         <Switch checked={on} onCheckedChange={toggle} aria-label="New tasks posted on my campus" />
       </div>

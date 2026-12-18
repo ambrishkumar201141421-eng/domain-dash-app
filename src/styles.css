@@ -146,6 +146,8 @@ html.theme-transition * {
   }
 
   body {
+    min-width: 320px;
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -162,16 +164,16 @@ html.theme-transition * {
 }
 
 @utility glass-card {
-  background: linear-gradient(
-    160deg,
-    color-mix(in oklch, var(--card) 96%, white 4%),
-    var(--card)
-  );
+  background: linear-gradient(160deg, color-mix(in oklch, var(--card) 96%, white 4%), var(--card));
   border: 1px solid var(--border);
   box-shadow: 0 10px 30px -18px oklch(0 0 0 / 0.8);
 }
 
 @keyframes garba-zoom {
-  from { transform: scale(1.12); }
-  to { transform: scale(1.02); }
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1.02);
+  }
 }

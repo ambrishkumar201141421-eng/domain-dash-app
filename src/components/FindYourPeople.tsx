@@ -85,16 +85,20 @@ export function FindYourPeople({ onSelect }: { onSelect: (target: PeopleTarget) 
     >
       <div className="flex items-end justify-between gap-2">
         <div>
-          <h2 className="text-xl font-bold">Find Your People</h2>
+          <h2 className="text-xl font-bold lg:text-2xl">Find Your People</h2>
           <p className="text-sm text-muted-foreground">Your campus. Your interests. Your people.</p>
         </div>
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
           aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-          className="grid size-8 shrink-0 place-items-center rounded-full bg-surface text-muted-foreground hover:text-foreground"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-surface text-muted-foreground hover:text-foreground"
         >
-          {playing && !reducedMotion ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+          {playing && !reducedMotion ? (
+            <Pause className="size-3.5" />
+          ) : (
+            <Play className="size-3.5" />
+          )}
         </button>
       </div>
 
@@ -104,7 +108,7 @@ export function FindYourPeople({ onSelect }: { onSelect: (target: PeopleTarget) 
             {SLIDES.map((s, i) => (
               <div
                 key={s.key}
-                className="min-w-0 shrink-0 grow-0 basis-[88%] pl-3 first:pl-0 sm:basis-[80%]"
+                className="min-w-0 shrink-0 grow-0 basis-[88%] pl-3 first:pl-0 sm:basis-[70%] lg:basis-[48%] xl:basis-[38%]"
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${SLIDES.length}: ${s.title}`}
@@ -113,7 +117,7 @@ export function FindYourPeople({ onSelect }: { onSelect: (target: PeopleTarget) 
                   type="button"
                   onClick={() => onSelect(s.key)}
                   className={cn(
-                    "group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl text-left transition-transform duration-500",
+                    "group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl text-left transition-transform duration-500 sm:aspect-[16/10]",
                     i === index ? "scale-100" : "scale-[0.94] opacity-80",
                   )}
                 >

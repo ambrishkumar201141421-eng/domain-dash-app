@@ -36,10 +36,14 @@ export const Route = createFileRoute("/_authenticated/")({
         content:
           "Get a hand with errands, find sports partners, make hangout plans and put your skills to work with verified students from your own campus.",
       },
-      { property: "og:title", content: "Campus Hustle — help, sports, hangouts and gigs on your campus" },
+      {
+        property: "og:title",
+        content: "Campus Hustle — help, sports, hangouts and gigs on your campus",
+      },
       {
         property: "og:description",
-        content: "Campus Help, Sports & Activities, Hangouts & Plans and Student Hustles — only for your college.",
+        content:
+          "Campus Help, Sports & Activities, Hangouts & Plans and Student Hustles — only for your college.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -73,7 +77,11 @@ function Chips<T extends string>({
   render?: (v: T) => string;
 }) {
   return (
-    <div role="group" aria-label={label} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <div
+      role="group"
+      aria-label={label}
+      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+    >
       {[null, ...options].map((o) => {
         const active = value === o;
         return (
@@ -111,9 +119,12 @@ function SectionHeader({
   postLabel: string;
 }) {
   return (
-    <div className="flex items-start justify-between gap-3">
-      <div>
-        <h2 id={`${id}-title`} className={cn("text-xl font-bold", CATEGORY_META[category].text)}>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 sm:flex sm:justify-between">
+      <div className="min-w-0">
+        <h2
+          id={`${id}-title`}
+          className={cn("text-xl font-bold lg:text-2xl", CATEGORY_META[category].text)}
+        >
           {title}
         </h2>
         <p className="text-sm text-muted-foreground">{subtitle}</p>
@@ -140,13 +151,13 @@ function Paged<T>({ items, render }: { items: T[]; render: (t: T) => React.React
   const [all, setAll] = useState(false);
   const shown = all ? items : items.slice(0, PAGE);
   return (
-    <div className="space-y-3">
+    <div className="grid items-stretch gap-3 md:grid-cols-2 xl:grid-cols-3">
       {shown.map(render)}
       {items.length > PAGE ? (
         <button
           type="button"
           onClick={() => setAll((v) => !v)}
-          className="w-full rounded-xl border border-border py-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
+          className="w-full rounded-xl border border-border py-2 text-sm font-semibold text-muted-foreground hover:text-foreground md:col-span-2 xl:col-span-3"
         >
           {all ? "Show less" : `Show all ${items.length}`}
         </button>
@@ -200,7 +211,9 @@ function Home() {
       (!sportGroup || t.group_pref === sportGroup || t.group_pref === "either"),
   );
   const hangouts = by("Lounge").filter(
-    (t) => (!hangType || t.subcategory === hangType) && (!hangTime || timeSlotOf(t.planned_for) === hangTime),
+    (t) =>
+      (!hangType || t.subcategory === hangType) &&
+      (!hangTime || timeSlotOf(t.planned_for) === hangTime),
   );
   const gigs = by("Gigs").filter(
     (t) =>
@@ -228,17 +241,21 @@ function Home() {
   );
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 lg:space-y-12">
       {/* 1. Welcome */}
-      <div>
-        <h1 className="text-2xl font-bold">What's happening on campus</h1>
+      <div className="max-w-3xl">
+        <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">What's happening on campus</h1>
         <p className="text-sm text-muted-foreground">
           Only verified students from your college can see and respond to these.
         </p>
       </div>
 
       {/* 2. Campus Help & Tasks */}
-      <section id="help" aria-labelledby="help-title" className="scroll-mt-20 space-y-3">
+      <section
+        id="help"
+        aria-labelledby="help-title"
+        className="scroll-mt-24 space-y-3 sm:space-y-4"
+      >
         <SectionHeader
           id="help"
           category="Hustle"
@@ -256,13 +273,21 @@ function Home() {
             className="pl-9"
           />
         </div>
-        <Chips label="Task type" options={SUBCATEGORIES.Hustle} value={helpType} onChange={setHelpType} />
+        <Chips
+          label="Task type"
+          options={SUBCATEGORIES.Hustle}
+          value={helpType}
+          onChange={setHelpType}
+        />
         {isLoading ? (
           loader
         ) : help.length === 0 ? (
           <Empty text="No open tasks match. Post one and a campus mate can offer help." />
         ) : (
-          <Paged items={help} render={(t) => <TaskCard key={t.id} task={t} isMine={t.poster_id === user.id} />} />
+          <Paged
+            items={help}
+            render={(t) => <TaskCard key={t.id} task={t} isMine={t.poster_id === user.id} />}
+          />
         )}
       </section>
 
@@ -270,7 +295,11 @@ function Home() {
       <FindYourPeople onSelect={onPeople} />
 
       {/* 4. Sports & Activities */}
-      <section id="sports" aria-labelledby="sports-title" className="scroll-mt-20 space-y-3">
+      <section
+        id="sports"
+        aria-labelledby="sports-title"
+        className="scroll-mt-24 space-y-3 sm:space-y-4"
+      >
         <SectionHeader
           id="sports"
           category="Playground"
@@ -278,8 +307,19 @@ function Home() {
           subtitle="Find your people. Play your game."
           postLabel="Post"
         />
-        <Chips label="Activity" options={SUBCATEGORIES.Playground} value={sport} onChange={setSport} />
-        <Chips label="Preferred time" options={TIME_SLOTS} value={sportTime} onChange={setSportTime} allLabel="Any time" />
+        <Chips
+          label="Activity"
+          options={SUBCATEGORIES.Playground}
+          value={sport}
+          onChange={setSport}
+        />
+        <Chips
+          label="Preferred time"
+          options={TIME_SLOTS}
+          value={sportTime}
+          onChange={setSportTime}
+          allLabel="Any time"
+        />
         <Chips
           label="Partner or group"
           options={["partner", "group"] as const}
@@ -295,13 +335,19 @@ function Home() {
         ) : (
           <Paged
             items={sports}
-            render={(t) => <PostCard key={t.id} task={t} userId={user.id} request={requests.get(t.id)} />}
+            render={(t) => (
+              <PostCard key={t.id} task={t} userId={user.id} request={requests.get(t.id)} />
+            )}
           />
         )}
       </section>
 
       {/* 5. Hangouts & Plans */}
-      <section id="hangouts" aria-labelledby="hangouts-title" className="scroll-mt-20 space-y-3">
+      <section
+        id="hangouts"
+        aria-labelledby="hangouts-title"
+        className="scroll-mt-24 space-y-3 sm:space-y-4"
+      >
         <SectionHeader
           id="hangouts"
           category="Lounge"
@@ -309,8 +355,19 @@ function Home() {
           subtitle="Make plans. Meet your campus people."
           postLabel="Make a plan"
         />
-        <Chips label="Plan type" options={SUBCATEGORIES.Lounge} value={hangType} onChange={setHangType} />
-        <Chips label="Preferred time" options={TIME_SLOTS} value={hangTime} onChange={setHangTime} allLabel="Any time" />
+        <Chips
+          label="Plan type"
+          options={SUBCATEGORIES.Lounge}
+          value={hangType}
+          onChange={setHangType}
+        />
+        <Chips
+          label="Preferred time"
+          options={TIME_SLOTS}
+          value={hangTime}
+          onChange={setHangTime}
+          allLabel="Any time"
+        />
         {isLoading ? (
           loader
         ) : hangouts.length === 0 ? (
@@ -318,13 +375,19 @@ function Home() {
         ) : (
           <Paged
             items={hangouts}
-            render={(t) => <PostCard key={t.id} task={t} userId={user.id} request={requests.get(t.id)} />}
+            render={(t) => (
+              <PostCard key={t.id} task={t} userId={user.id} request={requests.get(t.id)} />
+            )}
           />
         )}
       </section>
 
       {/* 6. Student Hustles */}
-      <section id="hustles" aria-labelledby="hustles-title" className="scroll-mt-20 space-y-3">
+      <section
+        id="hustles"
+        aria-labelledby="hustles-title"
+        className="scroll-mt-24 space-y-3 sm:space-y-4"
+      >
         <SectionHeader
           id="hustles"
           category="Gigs"
@@ -342,7 +405,12 @@ function Home() {
             className="pl-9"
           />
         </div>
-        <Chips label="Hustle type" options={SUBCATEGORIES.Gigs} value={gigType} onChange={setGigType} />
+        <Chips
+          label="Hustle type"
+          options={SUBCATEGORIES.Gigs}
+          value={gigType}
+          onChange={setGigType}
+        />
         <Chips
           label="Payment"
           options={["paid", "unpaid", "exchange"] as const}
@@ -358,7 +426,9 @@ function Home() {
         ) : (
           <Paged
             items={gigs}
-            render={(t) => <PostCard key={t.id} task={t} userId={user.id} request={requests.get(t.id)} />}
+            render={(t) => (
+              <PostCard key={t.id} task={t} userId={user.id} request={requests.get(t.id)} />
+            )}
           />
         )}
       </section>
@@ -366,7 +436,7 @@ function Home() {
       {/* 7. Events & Fests */}
       <section id="events" aria-labelledby="events-title" className="scroll-mt-20 space-y-3">
         <div>
-          <h2 id="events-title" className="text-xl font-bold">
+          <h2 id="events-title" className="text-xl font-bold lg:text-2xl">
             Events & Fests
           </h2>
           <p className="text-sm text-muted-foreground">Upcoming events on your campus.</p>
@@ -374,17 +444,19 @@ function Home() {
         {upcoming.length === 0 ? (
           <Empty text="No upcoming events right now. New events show up here once they're announced." />
         ) : (
-          <div className="space-y-3">
+          <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
             {upcoming.map((e) => {
               const date = formatEventDate(e);
               return (
-                <article key={e.id} className="glass-card overflow-hidden rounded-2xl">
+                <article key={e.id} className="glass-card h-full overflow-hidden rounded-2xl">
                   <div className="relative aspect-[16/9]">
                     <EventImage src={e.image_url} alt={e.image_alt ?? e.title} />
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold">{e.headline ?? e.title}</h3>
-                    {e.subtitle ? <p className="text-sm text-muted-foreground">{e.subtitle}</p> : null}
+                    {e.subtitle ? (
+                      <p className="text-sm text-muted-foreground">{e.subtitle}</p>
+                    ) : null}
                     <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
                       {date ? (
                         <span className="inline-flex items-center gap-1">

@@ -64,32 +64,33 @@ const EXPIRY_OPTIONS = [
   { label: "3 days", mins: 4320 },
 ];
 
-const COPY: Record<Category, { title: string; desc: string; reward: string; rewardLabel: string }> = {
-  Hustle: {
-    title: "Pick up my Amazon parcel from Main Gate",
-    desc: "Anything the helper should know…",
-    reward: "₹50 cash / cold drink / canteen treat",
-    rewardLabel: "Reward",
-  },
-  Playground: {
-    title: "Looking for a badminton partner this evening",
-    desc: "Your level, what you'll bring, anything else…",
-    reward: "",
-    rewardLabel: "",
-  },
-  Lounge: {
-    title: "Chai run to the night canteen",
-    desc: "What's the plan? Who should join?",
-    reward: "",
-    rewardLabel: "",
-  },
-  Gigs: {
-    title: "Designing posters for club events",
-    desc: "What you need or what you offer, timeline, samples…",
-    reward: "₹300 per poster",
-    rewardLabel: "Pay",
-  },
-};
+const COPY: Record<Category, { title: string; desc: string; reward: string; rewardLabel: string }> =
+  {
+    Hustle: {
+      title: "Pick up my Amazon parcel from Main Gate",
+      desc: "Anything the helper should know…",
+      reward: "₹50 cash / cold drink / canteen treat",
+      rewardLabel: "Reward",
+    },
+    Playground: {
+      title: "Looking for a badminton partner this evening",
+      desc: "Your level, what you'll bring, anything else…",
+      reward: "",
+      rewardLabel: "",
+    },
+    Lounge: {
+      title: "Chai run to the night canteen",
+      desc: "What's the plan? Who should join?",
+      reward: "",
+      rewardLabel: "",
+    },
+    Gigs: {
+      title: "Designing posters for club events",
+      desc: "What you need or what you offer, timeline, samples…",
+      reward: "₹300 per poster",
+      rewardLabel: "Pay",
+    },
+  };
 
 function Toggle<T extends string>({
   options,
@@ -112,7 +113,9 @@ function Toggle<T extends string>({
           onClick={() => onChange(o)}
           className={cn(
             "rounded-full border border-border px-3 py-1.5 text-sm font-medium",
-            value === o ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground",
+            value === o
+              ? "border-primary bg-primary text-primary-foreground"
+              : "text-muted-foreground",
           )}
         >
           {render ? render(o) : o}
@@ -155,12 +158,17 @@ function CreateTask() {
   const submitTask = useServerFn(createTaskChecked);
   const localHits = scanText(title, description, reward, locationNote);
   const needsReward = rewardRequired(category, compensation);
-  const showReward = category === "Hustle" || (category === "Gigs" && compensation !== null && compensation !== "unpaid");
+  const showReward =
+    category === "Hustle" ||
+    (category === "Gigs" && compensation !== null && compensation !== "unpaid");
   const showPlan = category === "Playground" || category === "Lounge";
-  const showGroupSize = category === "Lounge" || (category === "Playground" && groupPref !== "partner");
+  const showGroupSize =
+    category === "Lounge" || (category === "Playground" && groupPref !== "partner");
   const copy = COPY[category];
   const rewardLabel =
-    category === "Gigs" && compensation === "exchange" ? "What you'd like in return" : copy.rewardLabel;
+    category === "Gigs" && compensation === "exchange"
+      ? "What you'd like in return"
+      : copy.rewardLabel;
 
   const create = useMutation({
     mutationFn: () =>
@@ -196,7 +204,7 @@ function CreateTask() {
   });
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto w-full max-w-5xl space-y-5 sm:space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Post something</h1>
         <p className="text-sm text-muted-foreground">
@@ -221,7 +229,7 @@ function CreateTask() {
       ) : null}
 
       <form
-        className="space-y-5"
+        className="space-y-5 md:grid md:grid-cols-2 md:gap-5 md:space-y-0"
         onSubmit={(e) => {
           e.preventDefault();
           if (blocked) return;
@@ -232,9 +240,9 @@ function CreateTask() {
           create.mutate();
         }}
       >
-        <div className="space-y-2">
+        <div className="space-y-2 md:col-span-2">
           <Label>Section</Label>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {CATEGORIES.map((c) => {
               const meta = CATEGORY_META[c];
               return (
@@ -279,12 +287,12 @@ function CreateTask() {
           </>
         ) : null}
 
-        <div className="space-y-2">
+        <div className="space-y-2 md:col-span-2">
           <Label>Type</Label>
           <Toggle options={SUBCATEGORIES[category]} value={subcategory} onChange={setSubcategory} />
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 md:col-span-2">
           <Label htmlFor="title">Title</Label>
           <Input
             id="title"
@@ -296,7 +304,7 @@ function CreateTask() {
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 md:col-span-2">
           <Label htmlFor="desc">Details</Label>
           <Textarea
             id="desc"
@@ -357,8 +365,8 @@ function CreateTask() {
                 maxLength={80}
               />
               <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                <ShieldCheck className="size-3.5 text-primary" /> Keep it general. Share exact details and
-                contacts only in your private chat.
+                <ShieldCheck className="size-3.5 text-primary" /> Keep it general. Share exact
+                details and contacts only in your private chat.
               </p>
             </div>
           </>
@@ -403,7 +411,12 @@ function CreateTask() {
           </div>
         </div>
 
-        <Button type="submit" size="lg" className="w-full" disabled={blocked || create.isPending}>
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full md:col-span-2"
+          disabled={blocked || create.isPending}
+        >
           {create.isPending ? <Loader2 className="size-4 animate-spin" /> : null}
           Post to campus
         </Button>

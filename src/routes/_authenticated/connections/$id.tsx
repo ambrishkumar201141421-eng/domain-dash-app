@@ -81,7 +81,7 @@ function ConnectionChatPage() {
   const other = conn.from_user === user.id ? conn.to : conn.from;
 
   return (
-    <div className="flex h-[calc(100dvh-11rem)] flex-col gap-3">
+    <div className="mx-auto flex h-[calc(100dvh-10rem)] min-h-[30rem] w-full max-w-4xl flex-col gap-3 md:h-[calc(100dvh-11rem)]">
       <div className="flex items-center gap-2">
         <Link
           to="/garba"
@@ -90,7 +90,7 @@ function ConnectionChatPage() {
           <ArrowLeft className="size-4" /> {conn.event?.title ?? "Event"}
         </Link>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         <UserAvatar url={other?.avatar_url} name={other?.full_name} className="size-10" />
         <h1 className="text-xl font-bold">{other?.full_name ?? "Your connection"}</h1>
       </div>

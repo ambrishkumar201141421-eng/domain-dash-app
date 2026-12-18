@@ -111,7 +111,7 @@ function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-8 sm:max-w-lg sm:px-6 sm:py-12">
       <div className="mb-8 text-center">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/15 text-primary">
           <GraduationCap className="size-7" />
@@ -123,7 +123,7 @@ function LoginPage() {
         </p>
       </div>
 
-      <div className="glass-card rounded-2xl p-5">
+      <div className="glass-card rounded-2xl p-5 sm:p-8">
         <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-surface p-1">
           {(["signup", "signin"] as const).map((m) => (
             <button

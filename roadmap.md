@@ -1,12 +1,22 @@
 # Roadmap
 
+## Full responsive layout
+
+- [x] Replace the mobile-only shared frame with adaptive navigation and wide desktop containers
+- [x] Add responsive grids and flowing filters to the home feed, cards and events
+- [x] Adapt posting, post details, chats, profile, archived Garba and moderation pages
+- [x] Keep auth forms and dialogs usable from 320px through large monitors
+- [x] Run tests and browser checks at phone, tablet, laptop and desktop sizes
+
 ## Auth flow repairs
+
 - [x] Reject the known mistyped college email domain without changing accounts
 - [x] Align sign-up and reset password rules; show safe inline errors
 - [x] Remove reset-link timing race and recover from failed password updates
 - [x] Run regression tests and browser auth-flow checks
 
 ## Selected security fixes
+
 - [x] Revoke withdrawn applicants' chat-detail access while preserving organiser access
 - [x] Enforce active-account access for campus event reads
 - [x] Hide handover codes from direct task reads and verify ordinary task reads remain available
@@ -20,6 +30,7 @@
 - [x] Regression tests and temporary inactive-account access checks
 
 ## Homepage sections update
+
 - [x] Backend: Student Hustles category, post details, request/accept/withdraw rules, chat lock until accepted, request notifications
 - [x] Garba Night ended: archived, new joins/requests blocked, existing matches & chats reachable from Chats
 - [x] Posting form for all four sections with section-specific fields

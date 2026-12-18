@@ -12,7 +12,7 @@ export function GarbaBanner({ compact = false }: { compact?: boolean }) {
       aria-label="Garba Night — Find Your Garba Partner"
       className="group relative overflow-hidden rounded-3xl shadow-xl animate-in fade-in slide-in-from-bottom-4 duration-700"
     >
-      <div className={compact ? "relative aspect-[16/9] sm:aspect-[16/6]" : "relative aspect-[4/5] sm:aspect-[16/8]"}>
+      <div className={compact ? "relative aspect-[16/9] sm:aspect-[16/6] lg:aspect-[16/5]" : "relative aspect-[4/5] sm:aspect-[16/8] lg:aspect-[16/6]"}>
         <img
           src={GARBA_ART}
           alt="Cartoon illustration of Indian college students in colourful traditional outfits dancing Garba with dandiya sticks under festive lights"

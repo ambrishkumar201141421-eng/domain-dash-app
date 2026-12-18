@@ -52,7 +52,8 @@ export const Route = createFileRoute("/_authenticated/task/$id")({
       { property: "og:title", content: "Post details — Campus Hustle" },
       {
         property: "og:description",
-        content: "Requests, private chat, secure handshake PIN and mutual ratings for a campus post.",
+        content:
+          "Requests, private chat, secure handshake PIN and mutual ratings for a campus post.",
       },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
@@ -109,7 +110,10 @@ function TaskDetail() {
 
   const cancel = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from("tasks").update({ status: "Cancelled" }).eq("id", taskId);
+      const { error } = await supabase
+        .from("tasks")
+        .update({ status: "Cancelled" })
+        .eq("id", taskId);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -173,12 +177,15 @@ function TaskDetail() {
   const when = formatPlanned(task.planned_for);
 
   return (
-    <div className="space-y-4">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground">
+    <div className="space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-5 md:space-y-0">
+      <Link
+        to="/"
+        className="inline-flex items-center gap-1 text-sm text-muted-foreground md:col-span-2"
+      >
         <ArrowLeft className="size-4" /> Feed
       </Link>
 
-      <div className="glass-card rounded-2xl p-4">
+      <div className="glass-card rounded-2xl p-4 sm:p-6 md:col-span-2">
         <div className="flex items-center justify-between">
           <span
             className={cn(
@@ -193,7 +200,7 @@ function TaskDetail() {
           </span>
         </div>
 
-        <h1 className="mt-3 text-xl font-bold">{task.title}</h1>
+        <h1 className="mt-3 break-words text-xl font-bold sm:text-2xl lg:text-3xl">{task.title}</h1>
         {task.description ? (
           <p className="mt-2 text-sm text-muted-foreground">{task.description}</p>
         ) : null}
@@ -257,7 +264,11 @@ function TaskDetail() {
         </div>
 
         <div className="mt-4 flex items-center gap-2 border-t border-border pt-3 text-sm">
-          <UserAvatar url={task.poster?.avatar_url} name={task.poster?.full_name} className="size-7 text-xs" />
+          <UserAvatar
+            url={task.poster?.avatar_url}
+            name={task.poster?.full_name}
+            className="size-7 text-xs"
+          />
           <span className="font-medium">{task.poster?.full_name}</span>
           <span className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground">
             <Star className="size-3.5 fill-primary text-primary" />
@@ -268,7 +279,7 @@ function TaskDetail() {
 
       {/* Request-based posts: sports, hangouts, student hustles */}
       {requestMode && !isPoster && (task.status === "Open" || myChat?.status === "Accepted") ? (
-        <div className="space-y-2">
+        <div className="space-y-2 md:col-span-2">
           <InterestButton
             taskId={taskId}
             isOwner={false}
@@ -289,10 +300,18 @@ function TaskDetail() {
         <Button
           size="lg"
           className="w-full"
-          onClick={() => (myChat ? navigate({ to: "/chat/$id", params: { id: String(myChat.id) } }) : apply.mutate())}
+          onClick={() =>
+            myChat
+              ? navigate({ to: "/chat/$id", params: { id: String(myChat.id) } })
+              : apply.mutate()
+          }
           disabled={apply.isPending}
         >
-          {apply.isPending ? <Loader2 className="size-4 animate-spin" /> : <MessageSquare className="size-4" />}
+          {apply.isPending ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <MessageSquare className="size-4" />
+          )}
           {myChat ? "Open your chat" : "Offer to help"}
         </Button>
       ) : null}
@@ -317,12 +336,20 @@ function TaskDetail() {
           ) : (
             <ul className="mt-3 space-y-2">
               {visibleRequests.map((c) => (
-                <li key={c.id} className="flex items-center gap-2 rounded-xl bg-surface p-3">
-                  <UserAvatar url={c.applicant?.avatar_url} name={c.applicant?.full_name} className="size-9 text-xs" />
+                <li
+                  key={c.id}
+                  className="flex flex-wrap items-center gap-2 rounded-xl bg-surface p-3"
+                >
+                  <UserAvatar
+                    url={c.applicant?.avatar_url}
+                    name={c.applicant?.full_name}
+                    className="size-9 text-xs"
+                  />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{c.applicant?.full_name}</p>
                     <p className="text-xs text-muted-foreground">
-                      ★ {(c.applicant?.rating ?? 5).toFixed(1)} · {c.status === "Pending" ? "Wants to join" : c.status}
+                      ★ {(c.applicant?.rating ?? 5).toFixed(1)} ·{" "}
+                      {c.status === "Pending" ? "Wants to join" : c.status}
                     </p>
                   </div>
                   <div className="ml-auto flex shrink-0 gap-1.5">
@@ -362,7 +389,8 @@ function TaskDetail() {
           )}
           {task.category === "Gigs" && task.listing_type === "request" && task.status === "Open" ? (
             <p className="mt-3 text-xs text-muted-foreground">
-              Once you've chatted, confirm your helper from the chat to get the handover PIN and ratings.
+              Once you've chatted, confirm your helper from the chat to get the handover PIN and
+              ratings.
             </p>
           ) : null}
         </div>
@@ -381,8 +409,15 @@ function TaskDetail() {
           ) : (
             <ul className="mt-3 space-y-2">
               {(chats ?? []).map((c) => (
-                <li key={c.id} className="flex items-center gap-2 rounded-xl bg-surface p-3">
-                  <UserAvatar url={c.applicant?.avatar_url} name={c.applicant?.full_name} className="size-8 text-xs" />
+                <li
+                  key={c.id}
+                  className="flex flex-wrap items-center gap-2 rounded-xl bg-surface p-3"
+                >
+                  <UserAvatar
+                    url={c.applicant?.avatar_url}
+                    name={c.applicant?.full_name}
+                    className="size-8 text-xs"
+                  />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{c.applicant?.full_name}</p>
                     <p className="text-xs text-muted-foreground">
@@ -453,13 +488,17 @@ function TaskDetail() {
       {isPoster && (task.status === "Open" || task.status === "Accepted") ? (
         <button
           onClick={() => cancel.mutate()}
-          className="w-full py-2 text-center text-sm font-semibold text-urgent"
+          className="w-full py-2 text-center text-sm font-semibold text-urgent md:col-span-2"
         >
           {requestMode ? "Close this post" : "Cancel this task"}
         </button>
       ) : null}
 
-      {!isPoster ? <ReportListingDialog posterId={task.poster_id} taskId={taskId} title={task.title} /> : null}
+      {!isPoster ? (
+        <div className="md:col-span-2">
+          <ReportListingDialog posterId={task.poster_id} taskId={taskId} title={task.title} />
+        </div>
+      ) : null}
 
       {counterpart ? (
         <RatingDialog

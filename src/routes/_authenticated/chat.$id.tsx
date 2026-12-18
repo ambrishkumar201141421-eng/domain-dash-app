@@ -115,8 +115,8 @@ function ChatRoom() {
       (task.category === "Gigs" && task.listing_type !== "offer" && chat.status === "Accepted"));
 
   return (
-    <div className="flex min-h-[calc(100vh-9rem)] flex-col">
-      <div className="flex items-center gap-2">
+    <div className="mx-auto flex h-[calc(100dvh-10rem)] min-h-[30rem] w-full max-w-4xl flex-col md:h-[calc(100dvh-11rem)]">
+      <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-border bg-card p-3">
         <Link to="/chats" className="text-muted-foreground">
           <ArrowLeft className="size-4" />
         </Link>
@@ -137,12 +137,16 @@ function ChatRoom() {
 
       {canPickHelper ? (
         <Button className="mt-3" onClick={() => accept.mutate()} disabled={accept.isPending}>
-          {accept.isPending ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
+          {accept.isPending ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Check className="size-4" />
+          )}
           Accept {other?.full_name} for this task
         </Button>
       ) : null}
 
-      {task?.status === "Accepted" && (task.helper_id === chat.applicant_id) ? (
+      {task?.status === "Accepted" && task.helper_id === chat.applicant_id ? (
         <Link
           to="/task/$id"
           params={{ id: String(task.id) }}
@@ -174,7 +178,9 @@ function ChatRoom() {
                 )}
               >
                 <p className="whitespace-pre-wrap break-words">{m.message_text}</p>
-                <p className={cn("mt-1 text-[10px]", mine ? "opacity-70" : "text-muted-foreground")}>
+                <p
+                  className={cn("mt-1 text-[10px]", mine ? "opacity-70" : "text-muted-foreground")}
+                >
                   {relativeTime(m.created_at)}
                 </p>
               </div>
@@ -194,25 +200,25 @@ function ChatRoom() {
             : "This request is closed, so the chat is locked."}
         </div>
       ) : (
-      <form
-        className="sticky bottom-20 flex gap-2 bg-background pt-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const body = text.trim();
-          if (!body) return;
-          send.mutate(body);
-        }}
-      >
-        <Input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Type a message…"
-          maxLength={1000}
-        />
-        <Button type="submit" size="icon" disabled={send.isPending || !text.trim()}>
-          <Send className="size-4" />
-        </Button>
-      </form>
+        <form
+          className="sticky bottom-20 flex gap-2 bg-background pt-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const body = text.trim();
+            if (!body) return;
+            send.mutate(body);
+          }}
+        >
+          <Input
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Type a message…"
+            maxLength={1000}
+          />
+          <Button type="submit" size="icon" disabled={send.isPending || !text.trim()}>
+            <Send className="size-4" />
+          </Button>
+        </form>
       )}
     </div>
   );
