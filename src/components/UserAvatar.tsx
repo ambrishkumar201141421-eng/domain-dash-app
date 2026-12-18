@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { avatarSrcQuery } from "@/lib/avatar";
+import { loadAvatar } from "@/lib/avatar";
+import { usePrivateImage } from "@/hooks/usePrivateImage";
 import { cn } from "@/lib/utils";
 
 /** The one avatar used everywhere: profile picture from the profile record, initials as fallback. */
@@ -13,7 +13,7 @@ export function UserAvatar({
   name?: string | null | undefined;
   className?: string;
 }) {
-  const { data: src, isLoading } = useQuery(avatarSrcQuery(url));
+  const { src, isLoading } = usePrivateImage("avatar-src", url, () => loadAvatar(url));
   const [failed, setFailed] = useState<string | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null);
   const initial = (name ?? "").trim().charAt(0).toUpperCase() || "S";

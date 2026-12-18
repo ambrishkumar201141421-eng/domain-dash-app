@@ -1,7 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { PartyPopper } from "lucide-react";
 import { resolveEventImage } from "@/lib/events";
+import { usePrivateImage } from "@/hooks/usePrivateImage";
 import { cn } from "@/lib/utils";
 
 /** Fills its (fixed-aspect) parent; falls back to branded artwork if missing or broken. */
@@ -17,12 +17,7 @@ export function EventImage({
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const { data: url } = useQuery({
-    queryKey: ["event-image", src],
-    queryFn: () => resolveEventImage(src),
-    staleTime: 60 * 60_000,
-    enabled: Boolean(src),
-  });
+  const { src: url } = usePrivateImage("event-image", src, () => resolveEventImage(src));
 
   if (!src || failed || (src && url === null)) {
     return (

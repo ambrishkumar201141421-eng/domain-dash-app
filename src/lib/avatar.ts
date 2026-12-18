@@ -12,17 +12,21 @@ export function validateAvatarFile(file: { type: string; size: number }): string
   return null;
 }
 
-/** avatar_url stores a bucket path ("avatars/<uid>/<file>.webp"); the bucket is private, so we sign it. */
+/** Downloads are checked by storage access rules on every request. */
+export async function loadAvatar(stored: string | null | undefined): Promise<Blob | string | null> {
+  if (!stored) return null;
+  if (stored.startsWith("http") || stored.startsWith("/")) return stored;
+  const path = stored.replace(`${AVATAR_BUCKET}/`, "");
+  const { data, error } = await supabase.storage.from(AVATAR_BUCKET).download(path);
+  if (error) throw new Error("Profile photo is unavailable.");
+  return data;
+}
+
 export const avatarSrcQuery = (stored: string | null | undefined) =>
   queryOptions({
     queryKey: ["avatar-src", stored],
     enabled: Boolean(stored),
-    staleTime: 50 * 60_000,
-    queryFn: async (): Promise<string | null> => {
-      if (!stored) return null;
-      if (stored.startsWith("http") || stored.startsWith("/")) return stored;
-      const path = stored.replace(`${AVATAR_BUCKET}/`, "");
-      const { data } = await supabase.storage.from(AVATAR_BUCKET).createSignedUrl(path, 60 * 60);
-      return data?.signedUrl ?? null;
-    },
+    staleTime: 0,
+    gcTime: 0,
+    queryFn: () => loadAvatar(stored),
   });

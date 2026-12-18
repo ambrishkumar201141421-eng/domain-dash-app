@@ -195,12 +195,13 @@ export const connectionMessagesQuery = (id: number) =>
   });
 
 /** Bundled art lives under /events/*, admin uploads live in the private art bucket. */
-export async function resolveEventImage(url: string | null): Promise<string | null> {
+export async function resolveEventImage(url: string | null): Promise<Blob | string | null> {
   if (!url) return null;
   if (url.startsWith("/") || url.startsWith("http")) return url;
   const path = url.replace(`${ART_BUCKET}/`, "");
-  const { data } = await supabase.storage.from(ART_BUCKET).createSignedUrl(path, 60 * 60 * 6);
-  return data?.signedUrl ?? null;
+  const { data, error } = await supabase.storage.from(ART_BUCKET).download(path);
+  if (error) throw new Error("Event artwork is unavailable.");
+  return data;
 }
 
 export function eventDestination(e: CampusEvent) {
