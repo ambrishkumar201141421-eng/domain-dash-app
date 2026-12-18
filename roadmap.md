@@ -39,6 +39,11 @@
 
 ## Selected security fixes
 
+- [x] Restrict notification reads to active owners and moderation details to active administrators
+- [x] Enforce the three-active-task limit when reopening or extending listings
+- [x] Revoke private event-art downloads from restricted owners
+- [x] Test and mark only the four requested findings fixed
+
 - [x] Revoke withdrawn applicants' chat-detail access while preserving organiser access
 - [x] Enforce active-account access for campus event reads
 - [x] Hide handover codes from direct task reads and verify ordinary task reads remain available

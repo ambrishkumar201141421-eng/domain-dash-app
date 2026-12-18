@@ -134,6 +134,13 @@
       "when": 1797585951829,
       "tag": "0018_protect_withdrawn_chats_events_and_handover_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797600682776,
+      "tag": "0019_secure_selected_notifications_moderation_task_limit_and_art",
+      "breakpoints": true
     }
   ]
 }
